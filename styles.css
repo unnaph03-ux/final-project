@@ -12,6 +12,18 @@
   --sand: #eed6a0;
   --dark-teal: #0d6b6b;
   --light-teal: #45a0a0;
+  --card-teal: #328e8e;
+  --tan: #cba15e;
+  --ink: #161616;
+  --info-teal: #008181;
+  --mid-teal: #078989;
+  --deep-teal: #002e2e;
+  --stepper-teal: #0a5a5a;
+  --bright-teal: #00b0b0;
+  --sand-soft: rgba(238, 214, 160, 0.5);
+  --stepper-sand: #e8d9bb;
+  --tan-soft: rgba(203, 161, 94, 0.5);
+  --stepper-tan: #d1b371;
 }
 
 /* ---------- FONTS ---------- */
@@ -67,7 +79,7 @@ main,
 }
 
 .button:hover {
-  background-color: var(--dark-gold);
+  background-color: var(--dark-teal);
 }
 
 .button-arrow {
@@ -249,6 +261,7 @@ main,
 
 .menu-passes-button {
   height: 48px;
+  background-color: var(--tan);
   font-size: 24px;
 }
 
@@ -645,7 +658,7 @@ main,
 }
 
 .schedule-tab:hover {
-  background-color: var(--dark-gold);
+  background-color: var(--dark-teal);
 }
 
 /* The tab for the day you are looking at */
@@ -878,4 +891,2144 @@ main,
 
 .clairose {
   margin-top: 33px;
+}
+
+/* ================= TICKETS & PASSES PAGE ================= */
+
+.ticket-title {
+  margin: 27px 26px 9px 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 80px;
+  font-weight: normal;
+  line-height: 63px;
+  color: var(--cream);
+}
+
+/* ---------- DAY TABS ---------- */
+.ticket-tabs {
+  display: flex;
+  gap: 13px;
+  padding-left: 26px;
+}
+
+.ticket-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px;
+  height: 43px;
+  border-radius: 50px;
+  background-color: var(--dark-gold);
+  font-size: 18px;
+  color: var(--off-white);
+  transition: background-color 0.2s;
+}
+
+.ticket-tab:hover {
+  background-color: var(--dark-teal);
+}
+
+/* The tab for the pass you are looking at */
+.ticket-tab-active,
+.ticket-tab-active:hover {
+  background-color: var(--dark-teal);
+}
+
+/* ---------- TICKET CARDS ---------- */
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 24px 26px 0 26px;
+  padding-bottom: 28px;
+}
+
+.ticket-card {
+  display: flex;
+  flex-direction: column;
+  height: 220px;
+  box-sizing: border-box;
+  padding: 9px 16px 10px 22px;
+  border-radius: 20px;
+  color: black;
+}
+
+.ticket-card-ga {
+  background-color: var(--cream);
+}
+
+.ticket-card-vip {
+  background-color: var(--sand);
+}
+
+.ticket-card-platinum {
+  background-color: var(--card-teal);
+  color: var(--cream);
+}
+
+/* ---------- NAME + PRICE ---------- */
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.ticket-name {
+  width: 137px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 29px;
+}
+
+/* VIP and Platinum use a bigger name */
+.ticket-name-big {
+  width: 192px;
+  margin-bottom: 15px;
+  font-size: 36px;
+}
+
+.ticket-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ticket-price {
+  margin: 0;
+  font-size: 24px;
+  line-height: 29px;
+}
+
+.ticket-length {
+  margin: 0;
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--ink);
+}
+
+.ticket-card-platinum .ticket-length {
+  color: var(--cream);
+}
+
+/* ---------- DESCRIPTION + BENEFITS ---------- */
+.ticket-tagline {
+  margin: 0;
+  font-size: 10px;
+  line-height: 10px;
+  color: var(--ink);
+}
+
+.ticket-benefits {
+  margin: 11px 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket-benefit {
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--ink);
+}
+
+.ticket-card-platinum .ticket-tagline,
+.ticket-card-platinum .ticket-benefit {
+  color: var(--cream);
+}
+
+/* ---------- BUY BUTTONS ---------- */
+.ticket-button {
+  display: flex;
+  align-items: center;
+  height: 23px;
+  margin-top: auto;
+  padding: 0 17px 0 32px;
+  border-radius: 50px;
+  font-size: 12px;
+  color: var(--cream);
+}
+
+.ticket-button-text {
+  flex: 1;
+  text-align: center;
+}
+
+.ticket-arrow {
+  width: 15px;
+}
+
+.ticket-card-ga .ticket-button {
+  background-color: var(--card-teal);
+}
+
+.ticket-card-vip .ticket-button {
+  background-color: var(--tan);
+}
+
+.ticket-card-platinum .ticket-button {
+  background-color: var(--sand);
+  color: var(--dark-text);
+}
+
+/* The Platinum card on the 1 day and 2 days pages is a darker teal */
+.ticket-card-dark {
+  background-color: var(--dark-teal);
+}
+
+/* ================= FESTIVAL EXPERIENCE PAGE ================= */
+
+.experience-title {
+  margin: 27px 26px 2px 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 70px;
+  font-weight: normal;
+  line-height: 60px;
+  color: var(--cream);
+}
+
+.experience-intro {
+  margin: 0 26px 14px 26px;
+  font-size: 13px;
+  line-height: 14px;
+  color: var(--cream);
+}
+
+/* ---------- ROWS: picture + words ---------- */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 31px;
+}
+
+.experience-row {
+  display: flex;
+  gap: 21px;
+  height: 128px;
+  padding: 0 26px;
+}
+
+/* Fashion and Food have the picture on the right */
+.experience-row-reverse {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+/* Food & Drink sits a little lower */
+.experience-row-food {
+  margin-top: 7px;
+}
+
+.experience-image {
+  width: 199px;
+  height: 128px;
+  object-fit: cover;
+}
+
+/* The curved corner points toward the words */
+.experience-image-left {
+  border-radius: 0 100px 0 0;
+}
+
+.experience-image-right {
+  border-radius: 100px 0 0 0;
+}
+
+/* ---------- WORDS ---------- */
+.experience-words {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 168px;
+}
+
+.experience-heading {
+  margin: 0;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 29px;
+  color: var(--cream);
+}
+
+.experience-heading-small {
+  font-size: 20px;
+}
+
+.experience-text {
+  width: 161px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 14px;
+  color: var(--cream);
+}
+
+.experience-text-small {
+  width: 168px;
+  font-size: 12px;
+}
+
+/* ---------- BUTTONS ---------- */
+/* Kohinoor Devanagari is a font that comes with Apple devices. */
+.experience-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 153px;
+  height: 29px;
+  border-radius: 50px;
+  font-family: "Kohinoor Devanagari", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.experience-button-gold {
+  background-color: var(--dark-gold);
+}
+
+.experience-button-teal {
+  background-color: var(--teal);
+}
+
+.experience-button-small {
+  font-size: 11px;
+}
+
+.experience-button-tiny {
+  font-size: 10px;
+}
+
+.experience-arrow {
+  width: 12px;
+}
+
+/* ================= DESIGNERS PAGE ================= */
+
+.designers-title {
+  margin: 27px 26px 0 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 85px;
+  font-weight: normal;
+  line-height: 60px;
+  color: var(--cream);
+}
+
+.designers-intro {
+  margin: 10px 26px 0 26px;
+  font-size: 20px;
+  line-height: 20px;
+  color: var(--off-white);
+}
+
+.designers-banner {
+  display: block;
+  width: 388px;
+  max-width: 100%;
+  height: 129px;
+  margin: 40px auto 0 auto;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* ---------- DESIGNER CARDS ---------- */
+.designer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 15px 26px 0 26px;
+}
+
+.designer-card {
+  display: flex;
+  align-items: flex-start;
+  height: 129px;
+  box-sizing: border-box;
+  padding-right: 10px;
+  border-radius: 20px;
+  background-color: var(--cream);
+}
+
+/* The logo is centered in a 148px wide space on the left */
+.designer-logo {
+  width: 148px;
+  height: 129px;
+  object-fit: contain;
+}
+
+.designer-words {
+  margin-left: 9px;
+  padding-top: 5px;
+}
+
+.designer-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 29px;
+  color: var(--dark-text);
+}
+
+.designer-date {
+  margin: 15px 0 0 0;
+  font-size: 18px;
+  line-height: 16px;
+  color: var(--dark-text);
+}
+
+.designer-description {
+  margin: 7px 0 0 0;
+  font-size: 17px;
+  line-height: 18px;
+  color: var(--dark-text);
+}
+
+/* Each description has its own width so the lines break like the design */
+.designer-text-narrow {
+  width: 202px;
+}
+
+.designer-text-medium {
+  width: 212px;
+}
+
+.designer-text-wide {
+  width: 233px;
+}
+
+/* ---------- PREVIOUS BUTTON ---------- */
+.previous-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 140px;
+  height: 40px;
+  margin: 38px auto 29px auto;
+  border-radius: 50px;
+  background-color: var(--dark-gold);
+  font-family: "Kohinoor Devanagari", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--off-white);
+}
+
+/* The arrow image points right, so it is turned around to point left */
+.previous-arrow {
+  width: 13px;
+  transform: rotate(180deg);
+}
+
+/* ================= ACTIVITIES PAGE ================= */
+
+.activities-title {
+  margin: 27px 26px 0 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 85px;
+  font-weight: normal;
+  line-height: 60px;
+  color: var(--cream);
+}
+
+.activities-intro {
+  margin: 10px 26px 0 26px;
+  font-size: 20px;
+  line-height: 20px;
+  color: var(--off-white);
+}
+
+.activities-banner {
+  display: block;
+  width: 388px;
+  max-width: 100%;
+  height: 129px;
+  margin: 45px auto 0 auto;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* ---------- ACTIVITY LIST: one cream card with four rows ---------- */
+.activity-list {
+  margin: 15px 26px 0 26px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--cream);
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Each row has its own height, with a teal line above all but the first */
+.activity-art {
+  height: 104px;
+}
+
+.activity-photo {
+  height: 111px;
+  border-top: 1px solid var(--light-teal);
+}
+
+.activity-workshops {
+  height: 111px;
+  border-top: 1px solid var(--light-teal);
+}
+
+.activity-lounge {
+  height: 106px;
+  border-top: 1px solid var(--light-teal);
+}
+
+.activity-icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 110px;
+}
+
+.activity-icon {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* The teal line to the left of the words */
+.activity-words {
+  flex: 1;
+  height: 89px;
+  box-sizing: border-box;
+  padding-left: 30px;
+  border-left: 1px solid var(--light-teal);
+}
+
+.activity-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 29px;
+  color: var(--dark-text);
+}
+
+.activity-description {
+  width: 234px;
+  margin: 7px 0 0 0;
+  font-size: 17px;
+  line-height: 18px;
+  color: var(--dark-text);
+}
+
+/* ================= FOOD & DRINK PAGE ================= */
+
+.food-title {
+  margin: 27px 26px 0 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 85px;
+  font-weight: normal;
+  line-height: 60px;
+  color: var(--cream);
+}
+
+.food-intro {
+  margin: 16px 26px 0 26px;
+  font-size: 20px;
+  line-height: 20px;
+  color: var(--off-white);
+}
+
+.food-banner {
+  display: block;
+  width: 388px;
+  max-width: 100%;
+  height: 129px;
+  margin: 30px auto 0 auto;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* ---------- FEATURED VENDORS ---------- */
+.vendor-heading {
+  margin: 8px 0 3px 0;
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 29px;
+  letter-spacing: 6px;
+  text-align: center;
+  color: var(--off-white);
+}
+
+.vendor-list {
+  margin: 0 26px;
+  border-radius: 20px;
+  background-color: var(--cream);
+}
+
+.vendor-row {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+/* Each row has its own height, with a teal line above all but the first */
+.vendor-tacos {
+  height: 69px;
+}
+
+.vendor-noodles {
+  height: 71px;
+  border-top: 1px solid var(--light-teal);
+}
+
+.vendor-burger {
+  height: 71px;
+  border-top: 1px solid var(--light-teal);
+}
+
+.vendor-coffee {
+  height: 71px;
+  border-top: 1px solid var(--light-teal);
+}
+
+.vendor-cocktail {
+  height: 76px;
+  border-top: 1px solid var(--light-teal);
+}
+
+/* The icon is centered in the space on the left */
+.vendor-icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 85px;
+  height: 100%;
+  margin-right: 7px;
+}
+
+.vendor-icon {
+  height: 100px;
+}
+
+.vendor-words {
+  padding-top: 10px;
+}
+
+.vendor-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 19px;
+  color: var(--dark-text);
+}
+
+.vendor-description {
+  width: 287px;
+  margin: 4px 0 0 0;
+  font-size: 17px;
+  line-height: 18px;
+  color: var(--dark-text);
+}
+
+/* The PREVIOUS button sits a little closer to the list on this page */
+.previous-button-close {
+  margin: 30px auto 31px auto;
+}
+
+/* ================= COMMUNITY PAGE ================= */
+
+.community-title {
+  margin: 27px 26px 0 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 75px;
+  font-weight: normal;
+  line-height: 60px;
+  color: var(--cream);
+}
+
+.community-intro {
+  margin: 7px 26px 0 26px;
+  font-size: 20px;
+  line-height: 20px;
+  color: var(--off-white);
+}
+
+.community-banner {
+  display: block;
+  width: 388px;
+  max-width: 100%;
+  height: 129px;
+  margin: 42px auto 0 auto;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* ---------- COMMUNITY LIST: one cream card with three rows ---------- */
+.community-list {
+  margin: 24px 26px 0 26px;
+  border-radius: 20px;
+  background-color: var(--cream);
+}
+
+.community-row {
+  display: flex;
+  align-items: center;
+  height: 112px;
+  box-sizing: border-box;
+}
+
+/* A teal line above the second and third rows */
+.community-second {
+  border-top: 1px solid var(--light-teal);
+}
+
+.community-third {
+  border-top: 1px solid var(--light-teal);
+}
+
+.community-icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 116px;
+}
+
+.community-icon {
+  width: 110px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* The teal line to the left of the words */
+.community-words {
+  flex: 1;
+  height: 82px;
+  box-sizing: border-box;
+  padding-left: 19px;
+  border-left: 1px solid var(--light-teal);
+}
+
+.community-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: normal;
+  line-height: 29px;
+  color: var(--dark-text);
+}
+
+/* The third name is smaller so it fits on one line */
+.community-name-small {
+  font-size: 15px;
+  line-height: 25px;
+}
+
+.community-description {
+  width: 234px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 18px;
+  color: var(--dark-text);
+}
+
+/* The PREVIOUS button sits farther from the list on this page */
+.previous-button-far {
+  margin: 45px auto 31px auto;
+}
+
+/* ================= FESTIVAL INFO PAGE ================= */
+
+.info-title {
+  margin: 27px 26px 41px 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 85px;
+  font-weight: normal;
+  line-height: 65px;
+  color: var(--cream);
+}
+
+/* ---------- INFO CARDS ---------- */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0 29px;
+  padding-bottom: 28px;
+}
+
+.info-card {
+  display: block;
+  height: 128px;
+  box-sizing: border-box;
+  padding: 11px 0 0 42px;
+  border: 1px solid var(--cream);
+  border-radius: 20px;
+  background-color: var(--info-teal);
+  color: var(--cream);
+}
+
+.info-name {
+  margin: 0 0 9px 0;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 43px;
+}
+
+.info-description {
+  margin: 0;
+  font-size: 15px;
+  line-height: 14px;
+}
+
+/* Each description has its own width so the lines break like the design */
+.info-location .info-description {
+  width: 222px;
+}
+
+.info-getting-here .info-description {
+  width: 259px;
+}
+
+.info-parking .info-description {
+  width: 202px;
+}
+
+.info-accessibility .info-description {
+  width: 270px;
+}
+
+.info-bring .info-description {
+  width: 223px;
+}
+
+.info-safety .info-description {
+  width: 287px;
+}
+
+.info-weather .info-description {
+  width: 250px;
+}
+
+/* ================= FAQ PAGE ================= */
+
+.faq-title {
+  margin: 27px 26px 32px 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 70px;
+  font-weight: normal;
+  line-height: 65px;
+  color: var(--cream);
+}
+
+/* ---------- QUESTION BUTTONS ---------- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0 29px;
+}
+
+.faq-pill {
+  display: flex;
+  align-items: center;
+  height: 49px;
+  box-sizing: border-box;
+  padding: 0 16px 0 64px;
+  border: 1px solid var(--cream);
+  border-radius: 20px;
+  background-color: var(--info-teal);
+  color: var(--cream);
+}
+
+.faq-question {
+  flex: 1;
+  font-size: 24px;
+  line-height: 29px;
+}
+
+.faq-plus {
+  width: 18px;
+  font-size: 36px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---------- CONTACT US BOX ---------- */
+.faq-contact {
+  display: flex;
+  align-items: flex-start;
+  height: 102px;
+  box-sizing: border-box;
+  margin: 24px 29px 43px 29px;
+  padding: 13px 9px 0 23px;
+  border-radius: 20px;
+  background-color: var(--info-teal);
+  color: var(--cream);
+}
+
+.faq-contact-words {
+  width: 233px;
+}
+
+.faq-contact-label {
+  margin: 0;
+  font-size: 12px;
+  line-height: 11px;
+}
+
+.faq-contact-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 29px;
+}
+
+.faq-contact-text {
+  width: 213px;
+  margin: 9px 0 0 0;
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.faq-contact-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 109px;
+  height: 26px;
+  margin: 20px 0 0 auto;
+  border-radius: 50px;
+  background-color: var(--sand);
+  font-family: "Kohinoor Devanagari", sans-serif;
+  font-size: 11px;
+  color: var(--dark-text);
+}
+
+.faq-contact-arrow {
+  width: 9px;
+}
+
+/* ================= SATURDAY SCHEDULE PAGE ================= */
+/* The table, tabs, and cards use the Schedule styles above. */
+/* These rules place each Saturday card on the timeline. */
+
+/* Lakefront Stage */
+.sabrina-rein {
+  margin-top: 6px;
+}
+
+.schedule-lakefront .victoria-noir {
+  height: 42px;
+  margin-top: 25px;
+}
+
+.enhyper {
+  margin-top: 4px;
+}
+
+.anarae {
+  margin-top: 30px;
+}
+
+.rina-sol {
+  margin-top: 30px;
+}
+
+.jax-raye {
+  margin-top: 9px;
+}
+
+/* Discovery Stage */
+.keshiro {
+  margin-top: 49px;
+}
+
+.olivia-rose {
+  margin-top: 32px;
+}
+
+.turnstyle {
+  margin-top: 19px;
+}
+
+.muna-blue {
+  margin-top: 36px;
+}
+
+.dorian {
+  margin-top: 54px;
+}
+
+/* Gallery Stage */
+.somber-sky {
+  margin-top: 29px;
+}
+
+.freddie-ash {
+  margin-top: 24px;
+}
+
+.ecca-vander {
+  margin-top: 32px;
+}
+
+.bibi-lune {
+  height: 51px;
+  margin-top: 20px;
+}
+
+.the-marlowes {
+  margin-top: 25px;
+}
+
+.domi-jules {
+  margin-top: 33px;
+}
+
+/* ================= SUNDAY SCHEDULE PAGE ================= */
+/* The table, tabs, and cards use the Schedule styles above. */
+/* These rules place each Sunday card on the timeline. */
+
+/* A name size between "tiny" and "small" */
+.schedule-name-mini {
+  font-size: 12px;
+}
+
+/* Lakefront Stage */
+.charlie-west {
+  margin-top: 6px;
+}
+
+.schedule-lakefront .tate-rivers {
+  height: 42px;
+  margin-top: 25px;
+}
+
+.the-velvets {
+  margin-top: 4px;
+}
+
+.lordella {
+  margin-top: 30px;
+}
+
+.bicep-club {
+  margin-top: 30px;
+}
+
+.nova-lee {
+  margin-top: 9px;
+}
+
+/* Discovery Stage */
+.phoebe-fields {
+  margin-top: 49px;
+}
+
+.rufus-the-sun {
+  margin-top: 32px;
+}
+
+.peggy-sol {
+  margin-top: 19px;
+}
+
+.gesa-noir {
+  margin-top: 36px;
+}
+
+.kaytra {
+  margin-top: 54px;
+}
+
+/* Gallery Stage */
+.misty-bloom {
+  margin-top: 29px;
+}
+
+.givan {
+  margin-top: 24px;
+}
+
+.orchid {
+  margin-top: 32px;
+}
+
+.sam-fen {
+  height: 51px;
+  margin-top: 20px;
+}
+
+.shy-lune {
+  margin-top: 25px;
+}
+
+.overchrome {
+  margin-top: 33px;
+}
+
+/* ================= CHECKOUT FLOW (1 day Platinum) ================= */
+/* Used by the eight platinum-1-day pages: pass, date, checkout, */
+/* contact, payment, confirmed, ticket, and wallet. */
+/* The ga-1-day pages reuse these same classes. See the GA section at the bottom. */
+
+/* ---------- SMALL HEADER (no TICKETS button) ---------- */
+.flow-header {
+  display: flex;
+  align-items: flex-start;
+  width: 440px;
+  max-width: 100%;
+  height: 161px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 61px 36px 0 26px;
+  background-color: var(--black);
+}
+
+.flow-menu {
+  margin-top: 20px;
+}
+
+.flow-logo-link {
+  margin-left: auto;
+}
+
+.flow-logo {
+  display: block;
+  width: 236px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* ---------- SHARED PIECES ---------- */
+.back-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 114px;
+  height: 32px;
+  margin-left: 26px;
+  border-radius: 50px;
+  background-color: var(--dark-teal);
+  font-size: 12px;
+  color: var(--cream);
+}
+
+/* The arrow image points right, so it is turned around to point left */
+.back-pill-arrow {
+  width: 12px;
+  transform: rotate(180deg);
+}
+
+.flow-title {
+  margin: 31px 26px 0 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 96px;
+  font-weight: normal;
+  line-height: 80px;
+  color: var(--cream);
+}
+
+.flow-subtitle {
+  margin: 24px 26px 0 26px;
+  font-size: 25px;
+  line-height: 20px;
+  color: var(--cream);
+}
+
+.flow-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 338px;
+  max-width: 100%;
+  height: 51px;
+  margin: 0 auto;
+  border-radius: 50px;
+  background-color: var(--dark-teal);
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--cream);
+}
+
+.flow-button-arrow {
+  width: 22px;
+}
+
+.flow-link {
+  display: block;
+  width: 151px;
+  margin: 25px auto 83px auto;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 20px;
+  text-align: center;
+  color: var(--cream);
+}
+
+/* ---------- 1. PASS PAGE ---------- */
+.pass-label {
+  margin: 0 0 0 26px;
+  font-size: 20px;
+  line-height: 20px;
+  color: var(--off-white);
+}
+
+.pass-name {
+  margin: 22px 0 0 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 96px;
+  font-weight: normal;
+  line-height: 60px;
+  color: var(--cream);
+}
+
+.pass-price {
+  margin: 20px 0 0 26px;
+  font-size: 48px;
+  line-height: 48px;
+  color: var(--off-white);
+}
+
+.pass-panel {
+  margin-top: 34px;
+  padding: 17px 0 33px 0;
+  border-radius: 50px 50px 0 0;
+  background-color: var(--dark-teal);
+}
+
+.pass-panel-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 38px;
+  text-align: center;
+  color: var(--cream);
+}
+
+.pass-included {
+  margin: 8px 0 0 0;
+  padding: 0 0 0 36px;
+  list-style: none;
+}
+
+.pass-included-item {
+  display: flex;
+  gap: 8px;
+  font-size: 20px;
+  line-height: 40px;
+  color: var(--cream);
+}
+
+.pass-check {
+  width: 34px;
+  height: 27px;
+  margin-top: 5px;
+  object-fit: contain;
+}
+
+.pass-included-text {
+  width: 352px;
+}
+
+/* ---------- OTHER PASSES BOX ---------- */
+.other-passes {
+  height: 238px;
+  box-sizing: border-box;
+  margin: 16px 26px 0 26px;
+  padding: 26px 26px 0 26px;
+  border-radius: 20px;
+  background-color: var(--mid-teal);
+}
+
+.other-passes-title {
+  margin: 0 0 31px 0;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 20px;
+  color: var(--cream);
+}
+
+.other-pass {
+  display: flex;
+  align-items: center;
+  height: 51px;
+  box-sizing: border-box;
+  margin-bottom: 22px;
+  padding: 0 17px 0 18px;
+  border-radius: 50px;
+  background-color: var(--dark-teal);
+  font-size: 20px;
+  color: var(--cream);
+}
+
+.other-pass-name {
+  flex: 1;
+}
+
+.other-pass-price {
+  font-size: 20px;
+}
+
+.other-pass-chevron {
+  margin-left: 14px;
+  font-size: 28px;
+}
+
+.pass-select {
+  margin: 42px auto 0 auto;
+  background-color: var(--deep-teal);
+}
+
+/* ---------- 2. DATE PAGE ---------- */
+.date-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 25px 26px 0 26px;
+}
+
+.date-option {
+  display: flex;
+  align-items: center;
+  height: 84px;
+  box-sizing: border-box;
+  padding: 0 33px 0 37px;
+  border: 3px solid transparent;
+  border-radius: 50px;
+  background-color: var(--dark-teal);
+  font-size: 25px;
+  color: var(--cream);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.date-option:hover {
+  border-color: var(--bright-teal);
+}
+
+.date-text {
+  flex: 1;
+}
+
+/* A round outline. When a date is picked, the circle fills in. */
+.date-radio,
+.date-checkbox {
+  appearance: none;
+  width: 45px;
+  height: 45px;
+  margin: 0;
+  border: 1px solid var(--cream);
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.date-radio:checked,
+.date-checkbox:checked {
+  background-color: var(--cream);
+}
+
+.date-continue {
+  margin: 164px auto 44px auto;
+}
+
+/* ---------- 3. CHECKOUT PAGE ---------- */
+.order-card {
+  height: 417px;
+  box-sizing: border-box;
+  margin: 33px 23px 0 26px;
+  padding: 40px 26px 0 22px;
+  border-radius: 30px;
+  background-color: var(--dark-teal);
+  color: var(--cream);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.order-pass {
+  margin: 0;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 30px;
+}
+
+.order-length {
+  margin: 0;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.order-money {
+  margin: 0;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 30px;
+}
+
+.order-date {
+  margin: 29px 0 0 0;
+  font-size: 22px;
+  line-height: 20px;
+}
+
+.order-quantity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 39px;
+  margin-top: 33px;
+}
+
+.order-quantity-label {
+  margin: 0;
+  font-size: 22px;
+  line-height: 20px;
+}
+
+/* The  -  1  +  box. These buttons do not work until JavaScript is added. */
+.stepper {
+  display: flex;
+  align-items: center;
+  width: 93px;
+  height: 39px;
+  box-sizing: border-box;
+  border: 1px solid var(--cream);
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.stepper-button {
+  flex: 1;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-family: "Louis George Cafe", sans-serif;
+  font-size: 24px;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.stepper-number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 100%;
+  background-color: var(--stepper-teal);
+  font-size: 22px;
+}
+
+.order-line {
+  height: 0;
+  margin: 14px 0 0 0;
+  border: 0;
+  border-top: 1px solid var(--cream);
+}
+
+.order-line-second {
+  margin-top: 17px;
+}
+
+.order-rows {
+  margin-top: 15px;
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 20px;
+  line-height: 25px;
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0 0 0;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 20px;
+}
+
+.checkout-continue {
+  margin: 64px auto 43px auto;
+}
+
+/* ---------- 4 + 5. CONTACT AND PAYMENT FORMS ---------- */
+.form-card {
+  box-sizing: border-box;
+  margin: 0 23px 0 26px;
+  padding: 23px 26px 0 22px;
+  border-radius: 30px;
+  background-color: var(--dark-teal);
+  color: var(--cream);
+}
+
+.form-card-contact {
+  height: 382px;
+  margin-top: 27px;
+}
+
+.form-card-payment {
+  height: 456px;
+  margin-top: 33px;
+  padding-top: 22px;
+}
+
+.form-field {
+  display: block;
+}
+
+.form-label {
+  display: block;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 30px;
+}
+
+.form-input {
+  display: block;
+  width: 100%;
+  height: 63px;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 0 17px;
+  border: 1px solid var(--cream);
+  border-radius: 20px;
+  background-color: transparent;
+  font-family: "Louis George Cafe", sans-serif;
+  font-size: 25px;
+  color: var(--cream);
+}
+
+.form-input-tight {
+  margin-top: 4px;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+}
+
+.form-checkbox {
+  appearance: none;
+  flex: none;
+  width: 33px;
+  height: 32px;
+  margin: 15px 0 0 0;
+  border: 1px solid var(--cream);
+  border-radius: 5px;
+  background-color: transparent;
+}
+
+.form-checkbox:checked {
+  background-color: var(--cream);
+}
+
+.form-check-text {
+  width: 288px;
+  font-size: 25px;
+  line-height: 30px;
+}
+
+/* Spacing that is different on each form */
+.contact-email {
+  margin-top: 27px;
+}
+
+.contact-check {
+  margin-top: 37px;
+}
+
+.payment-row {
+  display: flex;
+  gap: 41px;
+  margin-top: 14px;
+}
+
+.payment-expiry {
+  width: 177px;
+}
+
+.payment-cvv {
+  width: 124px;
+}
+
+.payment-name {
+  margin-top: 14px;
+}
+
+.payment-check {
+  margin-top: 21px;
+}
+
+.form-continue {
+  margin: 63px auto 49px auto;
+}
+
+.payment-continue {
+  margin: 31px auto 37px auto;
+}
+
+/* ---------- 6. ORDER CONFIRMED ---------- */
+.confirm-icon {
+  display: block;
+  width: 94px;
+  height: 94px;
+  margin: 15px auto 0 auto;
+}
+
+.confirm-title {
+  margin: 15px 31px 0 31px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 96px;
+  font-weight: normal;
+  line-height: 80px;
+  text-align: center;
+  color: var(--cream);
+}
+
+.confirm-text {
+  width: 358px;
+  max-width: 100%;
+  margin: 23px auto 0 auto;
+  font-size: 25px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--cream);
+}
+
+.confirm-card {
+  margin: 33px 23px 0 26px;
+  padding: 10px 25px 12px 25px;
+  border-radius: 30px;
+  background-color: var(--dark-teal);
+  color: var(--cream);
+}
+
+.confirm-order-number {
+  margin: 0;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 30px;
+  text-align: center;
+}
+
+.confirm-line {
+  height: 0;
+  margin: 15px 0 0 0;
+  border: 0;
+  border-top: 1px solid var(--cream);
+}
+
+.confirm-rows {
+  margin-top: 16px;
+}
+
+.confirm-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 25px;
+  line-height: 40px;
+}
+
+.confirm-label {
+  font-weight: bold;
+}
+
+.confirm-button {
+  margin: 32px auto 0 auto;
+}
+
+/* ---------- 7. YOUR TICKET ---------- */
+.your-ticket-title {
+  margin: 0 31px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 96px;
+  font-weight: normal;
+  line-height: 80px;
+  text-align: center;
+  color: var(--cream);
+}
+
+.your-ticket {
+  height: 511px;
+  box-sizing: border-box;
+  margin: 34px 23px 0 26px;
+  padding-top: 15px;
+  border-radius: 30px;
+  background-color: var(--cream);
+  text-align: center;
+  color: var(--ink);
+}
+
+.your-ticket-logo {
+  display: block;
+  width: 305px;
+  max-width: 100%;
+  height: 77px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.your-ticket-name {
+  margin: 11px 0 0 0;
+  font-family: "Fannabella", sans-serif;
+  font-size: 64px;
+  font-weight: normal;
+  line-height: 80px;
+}
+
+.your-ticket-date {
+  margin: 13px 0 0 0;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 30px;
+}
+
+.your-ticket-qr {
+  display: block;
+  width: 185px;
+  height: 185px;
+  margin: 9px auto 0 auto;
+}
+
+.your-ticket-order {
+  margin: 9px 0 0 0;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 30px;
+}
+
+.wallet-button {
+  display: flex;
+  align-items: center;
+  width: 338px;
+  max-width: 100%;
+  height: 65px;
+  box-sizing: border-box;
+  margin: 26px auto 0 auto;
+  border: 1.5px solid var(--cream);
+  border-radius: 50px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--cream);
+}
+
+/* The wallet picture has empty space on its right, so the words slide over it */
+.wallet-icon {
+  width: 142px;
+  height: 47px;
+  margin-right: -34px;
+}
+
+.your-ticket-back {
+  margin: 26px auto 33px auto;
+}
+
+/* ---------- 8. TICKET ADDED TO WALLET ---------- */
+.wallet-popup {
+  height: 632px;
+  box-sizing: border-box;
+  margin: 30px 23px 40px 26px;
+  padding: 65px 0 0 0;
+  border-radius: 30px;
+  background-color: var(--cream);
+  text-align: center;
+  color: var(--ink);
+}
+
+.wallet-popup-image {
+  display: block;
+  height: 136px;
+  margin: 0 auto;
+}
+
+.wallet-popup-title {
+  margin: 23px 6px 0 6px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 64px;
+  font-weight: normal;
+  line-height: 55px;
+}
+
+.wallet-popup-text {
+  width: 286px;
+  max-width: 100%;
+  margin: 21px auto 0 auto;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 30px;
+}
+
+.wallet-view-button {
+  height: 68px;
+  margin: 23px auto 0 auto;
+  font-size: 30px;
+}
+
+.wallet-back {
+  margin: 13px auto 0 auto;
+  color: var(--ink);
+}
+
+/* ---------- DATE PICKING (added for the select date page) ---------- */
+/* The date that is picked gets a bright outline. The script adds this class. */
+.date-option-selected,
+.date-option-selected:hover {
+  border-color: var(--bright-teal);
+}
+
+/* On the 2 day pages, the third date fades out once two dates are picked */
+.date-option-off {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Hidden until someone presses CONTINUE without picking a date */
+.date-message {
+  display: none;
+  margin: 24px 26px 0 26px;
+  font-size: 20px;
+  text-align: center;
+  color: var(--cream);
+}
+
+.date-message-show {
+  display: block;
+}
+
+/* ================= CHECKOUT FLOW (1 day General Admission) ================= */
+/* The eight ga-1-day pages use all the flow classes above. */
+/* Their <body> has the class "ga-flow", which swaps the teal colors for cream and gold. */
+/* Each rule below starts with .ga-flow so it only changes the GA pages. */
+
+/* ---------- SHARED PIECES ---------- */
+.ga-flow .back-pill {
+  background-color: var(--cream);
+  color: var(--dark-text);
+}
+
+.ga-flow .flow-button {
+  background-color: var(--cream);
+  color: var(--dark-text);
+}
+
+/* ---------- 1. PASS PAGE ---------- */
+/* GENERAL ADMISSION is longer, so it is smaller and sits on two lines */
+.ga-flow .pass-name {
+  margin-top: 20px;
+  font-size: 80px;
+  line-height: 65px;
+}
+
+.ga-flow .pass-price {
+  margin-top: 18px;
+}
+
+.ga-flow .pass-panel {
+  margin-top: 37px;
+  background-color: var(--cream);
+}
+
+.ga-flow .pass-panel-title,
+.ga-flow .pass-included-item,
+.ga-flow .other-passes-title {
+  color: var(--ink);
+}
+
+.ga-flow .pass-included-text {
+  width: 344px;
+}
+
+.ga-flow .other-passes {
+  background-color: var(--sand-soft);
+}
+
+.ga-flow .other-pass {
+  background-color: var(--cream);
+  color: var(--dark-text);
+}
+
+.ga-flow .pass-select {
+  background-color: var(--dark-gold);
+  font-size: 22px;
+  color: var(--cream);
+}
+
+/* ---------- 2. DATE PAGE ---------- */
+.ga-flow .date-option {
+  background-color: var(--cream);
+  color: var(--dark-text);
+}
+
+.ga-flow .date-option:hover,
+.ga-flow .date-option-selected,
+.ga-flow .date-option-selected:hover {
+  border-color: var(--dark-gold);
+}
+
+.ga-flow .date-radio,
+.ga-flow .date-checkbox {
+  border-color: var(--dark-text);
+}
+
+.ga-flow .date-radio:checked,
+.ga-flow .date-checkbox:checked {
+  background-color: var(--dark-gold);
+}
+
+/* ---------- 3. CHECKOUT PAGE ---------- */
+.ga-flow .order-card,
+.ga-flow .form-card,
+.ga-flow .confirm-card {
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.ga-flow .stepper {
+  border-color: var(--ink);
+}
+
+.ga-flow .stepper-button {
+  color: var(--ink);
+}
+
+.ga-flow .stepper-number {
+  background-color: var(--stepper-sand);
+}
+
+.ga-flow .order-line,
+.ga-flow .confirm-line {
+  border-top-color: var(--ink);
+}
+
+/* ---------- 4 + 5. CONTACT AND PAYMENT FORMS ---------- */
+.ga-flow .form-input {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.ga-flow .form-checkbox {
+  border-color: var(--ink);
+}
+
+.ga-flow .form-checkbox:checked {
+  background-color: var(--ink);
+}
+
+/* ---------- 7. YOUR TICKET ---------- */
+/* Smaller so GENERAL ADMISSION fits on one line */
+.ga-flow .your-ticket-name {
+  font-size: 56px;
+}
+
+/* ---------- 8. TICKET ADDED TO WALLET ---------- */
+/* The popup is cream, so its button is gold to stand out */
+.ga-flow .wallet-view-button {
+  background-color: var(--dark-gold);
+  color: var(--cream);
+}
+
+/* ================= CHECKOUT FLOW (1 day VIP) ================= */
+/* The eight vip-1-day pages use all the flow classes above. */
+/* Their <body> has the class "vip-flow", which swaps the teal colors for sand and tan. */
+
+/* ---------- SHARED PIECES ---------- */
+.vip-flow .back-pill {
+  background-color: var(--sand);
+  color: var(--ink);
+}
+
+.vip-flow .flow-button {
+  background-color: var(--sand);
+  color: var(--dark-text);
+}
+
+/* ---------- 1. PASS PAGE ---------- */
+.vip-flow .pass-panel {
+  background-color: var(--sand);
+}
+
+.vip-flow .pass-panel-title,
+.vip-flow .pass-included-item,
+.vip-flow .other-passes-title {
+  color: var(--ink);
+}
+
+/* The VIP list uses bigger text than the other passes */
+.vip-flow .pass-included-item {
+  font-size: 22px;
+}
+
+.vip-flow .other-passes {
+  background-color: var(--tan-soft);
+}
+
+.vip-flow .other-pass {
+  background-color: var(--sand);
+  color: var(--dark-text);
+}
+
+.vip-flow .pass-select {
+  background-color: var(--dark-gold);
+  font-size: 22px;
+  color: var(--cream);
+}
+
+/* ---------- 2. DATE PAGE ---------- */
+.vip-flow .date-option {
+  background-color: var(--sand);
+  color: var(--dark-text);
+}
+
+.vip-flow .date-option:hover,
+.vip-flow .date-option-selected,
+.vip-flow .date-option-selected:hover {
+  border-color: var(--tan);
+}
+
+.vip-flow .date-radio,
+.vip-flow .date-checkbox {
+  border-color: var(--dark-text);
+}
+
+.vip-flow .date-radio:checked,
+.vip-flow .date-checkbox:checked {
+  background-color: var(--tan);
+}
+
+/* ---------- 3. CHECKOUT PAGE ---------- */
+.vip-flow .order-card,
+.vip-flow .form-card,
+.vip-flow .confirm-card {
+  background-color: var(--sand);
+  color: var(--ink);
+}
+
+.vip-flow .stepper {
+  border-color: var(--ink);
+}
+
+.vip-flow .stepper-button {
+  color: var(--ink);
+}
+
+.vip-flow .stepper-number {
+  background-color: var(--stepper-tan);
+}
+
+.vip-flow .order-line,
+.vip-flow .confirm-line {
+  border-top-color: var(--ink);
+}
+
+/* ---------- 4 + 5. CONTACT AND PAYMENT FORMS ---------- */
+.vip-flow .form-input {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.vip-flow .form-checkbox {
+  border-color: var(--ink);
+}
+
+.vip-flow .form-checkbox:checked {
+  background-color: var(--ink);
+}
+
+/* ---------- 7 + 8. TICKET AND WALLET POPUP ---------- */
+/* The ticket and popup are sand so they match the VIP card */
+.vip-flow .your-ticket,
+.vip-flow .wallet-popup {
+  background-color: var(--sand);
+}
+
+.vip-flow .wallet-view-button {
+  background-color: var(--dark-gold);
+  color: var(--cream);
+}
+
+/* ================= 2 DAY AND 3 DAY PASSES ================= */
+/* The 2-day and 3-day pages reuse the 1 day designs above. */
+/* Their <body> also has the class "two-day" or "three-day". Only the small differences are here. */
+/* The 3 day passes have no date page, because they cover every day. */
+
+/* The .platinum-flow class has no rules of its own, because the default teal design is already Platinum. */
+/* It is only there so the script knows the page is Platinum. */
+
+/* The 2 day General Admission list uses bigger text, like the VIP list */
+.ga-flow.two-day .pass-included-item,
+.ga-flow.three-day .pass-included-item {
+  font-size: 22px;
+}
+
+.ga-flow.two-day .pass-included-text,
+.ga-flow.three-day .pass-included-text {
+  width: 352px;
+}
+
+/* ================= SOURCES PAGES (works cited, image credits, fonts & plugins) ================= */
+/* Each of these pages is one picture exported from Figma, so it only needs to fit the screen. */
+.source-page-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ================= FESTIVAL INFO SUB PAGES ================= */
+/* Used by the 11 pages linked from Festival Info and the FAQ: location-map, getting-here, */
+/* parking-shuttles, accessibility, what-to-bring, safety-policies, weather, dates-hours, */
+/* prohibited-items, merchandise, and still-have-questions. */
+/* Each page is the site header, a BACK button, a title, and one picture of the info cards. */
+
+.info-back {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 114px;
+  height: 42px;
+  box-sizing: border-box;
+  margin: 24px 0 0 26px;
+  padding-left: 23px;
+  border-radius: 50px;
+  background-color: var(--dark-gold);
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--cream);
+}
+
+/* The arrow image points right, so it is turned around to point left */
+.info-back-arrow {
+  width: 15px;
+  transform: rotate(180deg);
+}
+
+.info-title {
+  margin: 24px 26px 0 26px;
+  font-family: "Fannabella", sans-serif;
+  font-size: 80px;
+  font-weight: normal;
+  line-height: 65px;
+  color: var(--cream);
+}
+
+.info-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 7px 0 13px 0;
+}
+
+/* The Still Have Questions picture sits lower than the others */
+.info-image-low {
+  margin-top: 27px;
 }

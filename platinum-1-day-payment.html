@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | Kaleidoscope</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="flow-header">
+    <details class="menu flow-menu">
+            <summary class="menu-button">
+              <span class="menu-line menu-line-top"></span>
+              <span class="menu-line menu-line-middle"></span>
+              <span class="menu-line menu-line-bottom"></span>
+            </summary>
+
+            <div class="menu-panel">
+              <a href="index.html">
+                <img class="menu-logo" src="images/logo-header.png" alt="Kaleidoscope">
+              </a>
+
+              <p class="menu-label">EXPLORE THE FESTIVAL</p>
+
+              <ul class="menu-list">
+                <li class="menu-item"><a class="menu-link" href="index.html">HOME</a></li>
+                <li class="menu-item"><a class="menu-link" href="about.html">ABOUT</a></li>
+                <li class="menu-item"><a class="menu-link" href="lineup.html">LINEUP</a></li>
+                <li class="menu-item"><a class="menu-link" href="schedule.html">SCHEDULE</a></li>
+                <li class="menu-item"><a class="menu-link" href="tickets.html">TICKETS &amp; PASSES</a></li>
+                <li class="menu-item"><a class="menu-link" href="experience.html">FESTIVAL EXPERIENCE</a></li>
+                <li class="menu-item"><a class="menu-link" href="info.html">FESTIVAL INFO</a></li>
+                <li class="menu-item"><a class="menu-link" href="faq.html">FAQ</a></li>
+              </ul>
+
+              <a class="button menu-passes-button" href="tickets.html">
+                GET YOUR PASSES
+                <img class="button-arrow" src="images/arrow.svg" alt="">
+              </a>
+            </div>
+          </details>
+    <a class="flow-logo-link" href="index.html">
+      <img class="flow-logo" src="images/logo-header.png" alt="Kaleidoscope">
+    </a>
+  </header>
+
+  <main>
+    <article>
+
+      <a class="back-pill" href="platinum-1-day-contact.html">
+        <img class="back-pill-arrow" src="images/arrow.svg" alt="">
+        CONTACT
+      </a>
+
+      <h1 class="flow-title">PAYMENT</h1>
+      <p class="flow-subtitle">ENTER YOUR PAYMENT DETAILS</p>
+
+      <form class="form-card form-card-payment">
+        <label class="form-field">
+          <span class="form-label">Card Number</span>
+          <input class="form-input form-input-tight" type="text" value="1234 5678 9101 1213">
+        </label>
+
+        <div class="payment-row">
+          <label class="form-field payment-expiry">
+            <span class="form-label">Expiration</span>
+            <input class="form-input" type="text" value="08/31">
+          </label>
+          <label class="form-field payment-cvv">
+            <span class="form-label">CVV</span>
+            <input class="form-input" type="text" value="123">
+          </label>
+        </div>
+
+        <label class="form-field payment-name">
+          <span class="form-label">Name on Card</span>
+          <input class="form-input" type="text" value="Jane Doe">
+        </label>
+
+        <label class="form-check payment-check">
+          <input class="form-checkbox" type="checkbox">
+          <span class="form-check-text">Save payment method for future purchases</span>
+        </label>
+      </form>
+
+      <a class="flow-button payment-continue" href="platinum-1-day-confirmed.html">
+        <span>PAY <span class="pay-total">$161</span></span>
+        <img class="flow-button-arrow" src="images/arrow.svg" alt="">
+      </a>
+
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
