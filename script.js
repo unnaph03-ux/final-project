@@ -293,3 +293,124 @@ if (contactForm && messagePopup) {
     messagePopup.classList.remove("message-popup-open");
   });
 }
+
+
+// Contact Information and Payment pages: the button only moves on when the form is filled in correctly.
+var checkForm = document.querySelector(".form-card");
+var checkButton = document.querySelector(".form-continue, .payment-continue");
+
+if (checkForm && checkButton) {
+  var fields = checkForm.querySelectorAll(".form-field");
+
+  // Show a short red message next to a label and outline the box
+  function showError(field, message) {
+    var input = field.querySelector(".form-input");
+    var note = field.querySelector(".form-error");
+    if (!note) {
+      note = document.createElement("span");
+      note.className = "form-error";
+      field.appendChild(note);
+    }
+    note.textContent = message;
+    input.classList.add("form-input-error");
+  }
+
+  function clearError(field) {
+    var input = field.querySelector(".form-input");
+    var note = field.querySelector(".form-error");
+    if (note) {
+      note.remove();
+    }
+    input.classList.remove("form-input-error");
+  }
+
+  function clearAllErrors() {
+    for (var i = 0; i < fields.length; i++) {
+      clearError(fields[i]);
+    }
+  }
+
+  window.addEventListener("pageshow", clearAllErrors);
+
+  // Typing in a box takes its error away, and numbers are tidied up as they are typed
+  for (var f = 0; f < fields.length; f++) {
+    fields[f].querySelector(".form-input").addEventListener("input", function (event) {
+      var box = event.target;
+      var kind = box.getAttribute("data-kind");
+
+      if (kind === "card") {
+        var digits = box.value.replace(/\D/g, "").slice(0, 16);
+        box.value = digits.replace(/(.{4})/g, "$1 ").trim();
+      }
+      if (kind === "expiry") {
+        var date = box.value.replace(/\D/g, "").slice(0, 4);
+        box.value = date.length > 2 ? date.slice(0, 2) + "/" + date.slice(2) : date;
+      }
+      if (kind === "cvv") {
+        box.value = box.value.replace(/\D/g, "").slice(0, 4);
+      }
+
+      clearError(box.parentNode);
+    });
+  }
+
+  // Work out what each box is for
+  var boxes = checkForm.querySelectorAll(".form-input");
+  var isPayment = checkForm.classList.contains("form-card-payment");
+  var kinds = isPayment ? ["card", "expiry", "cvv", "cardname"] : ["name", "email"];
+  for (var b = 0; b < boxes.length; b++) {
+    boxes[b].setAttribute("data-kind", kinds[b]);
+    if (kinds[b] === "card" || kinds[b] === "expiry" || kinds[b] === "cvv") {
+      boxes[b].setAttribute("inputmode", "numeric");
+    }
+  }
+
+  function problemWith(kind, text) {
+    text = text.trim();
+    if (text === "") {
+      return "Required";
+    }
+    if (kind === "name" && text.split(/\s+/).length < 2) {
+      return "Enter first and last name";
+    }
+    if (kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) {
+      return "Enter a valid email";
+    }
+    if (kind === "card" && text.replace(/\D/g, "").length !== 16) {
+      return "Enter 16 digits";
+    }
+    if (kind === "expiry") {
+      var month = parseInt(text.slice(0, 2), 10);
+      var year = 2000 + parseInt(text.slice(3, 5), 10);
+      var now = new Date();
+      var expired = year < now.getFullYear() || (year === now.getFullYear() && month < now.getMonth() + 1);
+      if (!/^\d\d\/\d\d$/.test(text) || month < 1 || month > 12 || expired) {
+        return "Invalid";
+      }
+    }
+    if (kind === "cvv" && !/^\d{3,4}$/.test(text)) {
+      return "Invalid";
+    }
+    return "";
+  }
+
+  checkButton.addEventListener("click", function (event) {
+    var firstBad = null;
+
+    for (var i = 0; i < boxes.length; i++) {
+      var message = problemWith(boxes[i].getAttribute("data-kind"), boxes[i].value);
+      if (message !== "") {
+        showError(boxes[i].parentNode, message);
+        if (!firstBad) {
+          firstBad = boxes[i];
+        }
+      }
+    }
+
+    // Stay on this page until everything is filled in
+    if (firstBad) {
+      event.preventDefault();
+      firstBad.focus();
+    }
+  });
+}

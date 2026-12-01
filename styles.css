@@ -26,6 +26,8 @@
   --stepper-tan: #d1b371;
   --cream-line: rgba(245, 236, 217, 0.5);
   --product-cream: #eee5d4;
+  --error-light: #ffb199;
+  --error-dark: #b3261e;
 }
 
 /* ---------- FONTS ---------- */
@@ -4203,4 +4205,41 @@ html:has(.bounce-from-left) {
 .back-pill:hover .dark-arrow,
 .flow-button:hover .dark-arrow {
   filter: invert(1);
+}
+
+/* ---------- FORM ERRORS ---------- */
+/* A short red message beside the label and a red outline on the box that needs fixing */
+.form-field {
+  position: relative;
+}
+
+.form-error {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 18px;
+  color: var(--error-light);
+}
+
+.form-input.form-input-error {
+  border: 2px solid var(--error-light);
+}
+
+.ga-flow .form-error,
+.vip-flow .form-error {
+  color: var(--error-dark);
+}
+
+.ga-flow .form-input.form-input-error,
+.vip-flow .form-input.form-input-error {
+  border-color: var(--error-dark);
+}
+
+/* The Expiration and CVV boxes are narrow, so their messages are smaller */
+.payment-expiry .form-error,
+.payment-cvv .form-error {
+  top: 9px;
+  font-size: 12px;
 }
