@@ -13,17 +13,18 @@
       <a href="index.html">
         <img class="header-logo" src="images/logo-header.png" alt="Kaleidoscope">
       </a>
-      <p class="header-date">August 27—29, 2027<br>Milwaukee, WI</p>
+      <p class="header-date">August<br>27–29, 2027<br>Milwaukee, WI</p>
     </div>
 
     <nav class="header-bottom">
 
-      <details class="menu">
-        <summary class="menu-button">
+      <div class="menu">
+        <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
           <span class="menu-line menu-line-top"></span>
           <span class="menu-line menu-line-middle"></span>
           <span class="menu-line menu-line-bottom"></span>
-        </summary>
+        </label>
 
         <div class="menu-panel">
           <a href="index.html">
@@ -48,7 +49,7 @@
             <img class="button-arrow" src="images/arrow.svg" alt="">
           </a>
         </div>
-      </details>
+      </div>
 
       <a class="button header-button" href="tickets.html">TICKETS</a>
     </nav>
@@ -62,9 +63,44 @@
         BACK
       </a>
 
-      <h1 class="info-title">LOCATION &amp; MAP</h1>
+      <h1 class="info-page-title">LOCATION &amp; MAP</h1>
 
-      <img class="info-image" src="images/location-map.png" alt="Festival location at Henry Maier Festival Park, 200 N Harbor Dr, Milwaukee, with a map of the festival grounds, key areas, and landmarks.">
+      <div class="detail-list-page">
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-pin" src="images/info-pin.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title detail-title-large">FESTIVAL LOCATION</h2>
+            <p class="detail-text detail-text-large">Henry Maier Festival Park<br>200 N Harbor Dr<br>Milwaukee, WI 53202</p>
+          </div>
+        </section>
+
+        <img class="detail-map" src="images/festival-map.jpg" alt="Map of the Kaleidoscope festival grounds next to Lake Michigan, with the main entrance on N Harbor Dr">
+
+        <section class="detail-card key-areas">
+          <h2 class="key-areas-title">KEY<br>AREAS</h2>
+          <ul class="key-areas-list">
+            <li class="key-area"><img class="key-area-icon key-area-icon-stages" src="images/info-stages.png" alt="">STAGES</li>
+            <li class="key-area"><img class="key-area-icon key-area-icon-first-aid" src="images/info-first-aid.png" alt="">FIRST AID</li>
+            <li class="key-area"><img class="key-area-icon key-area-icon-vendors" src="images/info-vendors.png" alt="">VENDORS</li>
+            <li class="key-area"><img class="key-area-icon key-area-icon-restrooms-small" src="images/info-restrooms-small.png" alt="">RESTROOMS</li>
+            <li class="key-area"><img class="key-area-icon key-area-icon-food-drink" src="images/info-food-drink.png" alt="">FOOD &amp; DRINK</li>
+            <li class="key-area"><img class="key-area-icon key-area-icon-info-small" src="images/info-info-small.png" alt="">INFO BOOTH</li>
+          </ul>
+        </section>
+
+        <section class="detail-card">
+          <h2 class="detail-side-title">LANDMARKS<br>&amp; ACCESS</h2>
+          <div class="detail-words">
+            <ul class="detail-list">
+              <li class="detail-list-item">Located on Milwaukee’s lakefront, next to the Milwaukee Art Museum.</li>
+              <li class="detail-list-item">A short walk from downtown Milwaukee and the Summerfest Grounds.</li>
+              <li class="detail-list-item">Easily accessible by car, public transit, rideshare, and shuttle.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
 
     </article>
   </main>

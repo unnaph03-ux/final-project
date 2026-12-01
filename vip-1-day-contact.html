@@ -9,12 +9,13 @@
 <body class="vip-flow">
 
   <header class="flow-header">
-    <details class="menu flow-menu">
-            <summary class="menu-button">
+    <div class="menu flow-menu">
+            <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
               <span class="menu-line menu-line-top"></span>
               <span class="menu-line menu-line-middle"></span>
               <span class="menu-line menu-line-bottom"></span>
-            </summary>
+            </label>
 
             <div class="menu-panel">
               <a href="index.html">
@@ -39,7 +40,7 @@
                 <img class="button-arrow" src="images/arrow.svg" alt="">
               </a>
             </div>
-          </details>
+          </div>
     <a class="flow-logo-link" href="index.html">
       <img class="flow-logo" src="images/logo-header.png" alt="Kaleidoscope">
     </a>
@@ -49,21 +50,21 @@
     <article>
 
       <a class="back-pill" href="vip-1-day-checkout.html">
-        <img class="back-pill-arrow" src="images/arrow-dark.svg" alt="">
+        <img class="back-pill-arrow dark-arrow" src="images/arrow-dark.svg" alt="">
         CHECKOUT
       </a>
 
       <h1 class="flow-title">CONTACT<br>INFORMATION</h1>
 
-      <form class="form-card form-card-contact">
+      <form autocomplete="off" class="form-card form-card-contact">
         <label class="form-field">
           <span class="form-label">Full Name</span>
-          <input class="form-input" type="text" value="Jane Doe">
+          <input class="form-input" type="text" placeholder="Jane Doe">
         </label>
 
         <label class="form-field contact-email">
           <span class="form-label">Email Address</span>
-          <input class="form-input" type="text" value="jane.doe@gmail.com">
+          <input class="form-input" type="text" placeholder="jane.doe@gmail.com">
         </label>
 
         <label class="form-check contact-check">
@@ -74,11 +75,13 @@
 
       <a class="flow-button form-continue" href="vip-1-day-payment.html">
         CONTINUE TO PAYMENT
-        <img class="flow-button-arrow" src="images/arrow-dark.svg" alt="">
+        <img class="flow-button-arrow dark-arrow" src="images/arrow-dark.svg" alt="">
       </a>
 
     </article>
   </main>
+
+  <script src="script.js"></script>
 
 </body>
 </html>

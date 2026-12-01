@@ -31,7 +31,8 @@ if (document.body.classList.contains("ga-flow")) {
   ticketPrice = 329;       // Platinum 3 days
 }
 
-var feePerTicket = 12;     // service fee for each ticket
+var feePerTicket = 8;      // service fee for each ticket
+var taxRate = 0.079;       // Milwaukee, Wisconsin sales tax: 5% state + 0.9% county + 2% city
 var maxTickets = 10;       // the most tickets someone can buy
 
 // Get the saved number of tickets (1 if nothing is saved yet)
@@ -49,7 +50,12 @@ function getQuantity() {
 function showMoney(className, amount) {
   var items = document.querySelectorAll("." + className);
   for (var i = 0; i < items.length; i++) {
-    items[i].textContent = "$" + amount;
+    // Whole dollar amounts show as $71, amounts with cents show as $5.30
+    if (amount === Math.round(amount)) {
+      items[i].textContent = "$" + amount;
+    } else {
+      items[i].textContent = "$" + amount.toFixed(2);
+    }
   }
 }
 
@@ -57,7 +63,8 @@ function showMoney(className, amount) {
 function updatePage(quantity) {
   var subtotal = ticketPrice * quantity;
   var fee = feePerTicket * quantity;
-  var total = subtotal + fee;
+  var tax = Math.round(subtotal * taxRate * 100) / 100;   // tickets only, the service fee is not taxed
+  var total = Math.round((subtotal + fee + tax) * 100) / 100;
 
   var count = document.querySelector(".stepper-count");
   if (count) {
@@ -66,13 +73,32 @@ function updatePage(quantity) {
 
   showMoney("order-subtotal", subtotal);
   showMoney("order-fee", fee);
+  showMoney("order-tax", tax);
   showMoney("order-grand-total", total);
   showMoney("pay-total", total);
   showMoney("confirm-total", total);
 }
 
 var quantity = getQuantity();
+
+// The checkout page is where the quantity is picked. Every time someone
+// comes to it (or back to it), the quantity starts over at 1.
+function resetQuantity() {
+  if (!document.querySelector(".stepper-count")) {
+    return;
+  }
+  quantity = 1;
+  try {
+    localStorage.setItem("tickets", quantity);
+  } catch (error) {
+    // saving is not possible, the page still works
+  }
+  updatePage(quantity);
+}
+
+resetQuantity();
 updatePage(quantity);
+window.addEventListener("pageshow", resetQuantity);
 
 // The minus and plus buttons only exist on the checkout page
 var minusButton = document.querySelector(".stepper-minus");
@@ -141,6 +167,14 @@ function updateDateOptions() {
       dateOptions[i].classList.remove("date-option-selected");
     }
 
+    // On 1 day pages, the dates that are not picked fade to 50%.
+    // They can still be clicked to change the pick.
+    if (daysNeeded === 1 && pickedCount >= 1 && !input.checked) {
+      dateOptions[i].classList.add("date-option-dim");
+    } else {
+      dateOptions[i].classList.remove("date-option-dim");
+    }
+
     if (daysNeeded === 2 && pickedCount >= 2 && !input.checked) {
       input.disabled = true;
       dateOptions[i].classList.add("date-option-off");
@@ -164,21 +198,31 @@ for (var i = 0; i < dateInputs.length; i++) {
   });
 }
 
-// Bring back the dates if the person comes back to this page
-if (dateInputs.length > 0) {
-  var savedDate = "";
-  try {
-    savedDate = localStorage.getItem("date") || "";
-  } catch (error) {
-    savedDate = "";
-  }
-  var savedParts = savedDate.split(" & ");
+// Start over every time the person comes to this page (or back to it):
+// no dates are picked, and the old pick is forgotten.
+function resetDates() {
   for (var j = 0; j < dateInputs.length; j++) {
-    if (savedParts.indexOf(dateInputs[j].value) !== -1) {
-      dateInputs[j].checked = true;
-    }
+    dateInputs[j].checked = false;
+  }
+  try {
+    localStorage.removeItem("date");
+  } catch (error) {
+    // saving is not possible, the page still works
   }
   updateDateOptions();
+}
+
+if (dateInputs.length > 0) {
+  resetDates();
+  // Some browsers put the old picks back after the page loads,
+  // so the reset runs again once the page is fully shown.
+  window.addEventListener("pageshow", function (event) {
+    resetDates();
+    if (event.persisted) {
+      setTimeout(resetDates, 100);
+    }
+  });
+  window.addEventListener("load", resetDates);
 }
 
 // CONTINUE only works after the right number of dates are picked
@@ -211,4 +255,39 @@ if (pickedDate !== "" && !isThreeDay) {
   if (ticketDate) {
     ticketDate.textContent = pickedDate.toUpperCase();
   }
+}
+
+
+// Empty the contact and payment forms every time the page is shown,
+// including when someone comes back with the browser's back button.
+function clearForms() {
+  var forms = document.querySelectorAll("form");
+  for (var i = 0; i < forms.length; i++) {
+    forms[i].reset();
+  }
+}
+
+clearForms();
+window.addEventListener("pageshow", clearForms);
+
+
+// Contact page: show the "Message sent" pop up when the form is sent.
+var contactForm = document.querySelector(".contact-form");
+var messagePopup = document.querySelector(".message-popup");
+
+if (contactForm && messagePopup) {
+  contactForm.addEventListener("submit", function () {
+    messagePopup.classList.add("message-popup-open");
+  });
+
+  var closeButton = document.querySelector(".message-popup-button");
+  closeButton.addEventListener("click", function () {
+    messagePopup.classList.remove("message-popup-open");
+    contactForm.reset();
+  });
+
+  // Coming back to the page with the back button should not show the pop up
+  window.addEventListener("pageshow", function () {
+    messagePopup.classList.remove("message-popup-open");
+  });
 }

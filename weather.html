@@ -13,17 +13,18 @@
       <a href="index.html">
         <img class="header-logo" src="images/logo-header.png" alt="Kaleidoscope">
       </a>
-      <p class="header-date">August 27—29, 2027<br>Milwaukee, WI</p>
+      <p class="header-date">August<br>27–29, 2027<br>Milwaukee, WI</p>
     </div>
 
     <nav class="header-bottom">
 
-      <details class="menu">
-        <summary class="menu-button">
+      <div class="menu">
+        <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
           <span class="menu-line menu-line-top"></span>
           <span class="menu-line menu-line-middle"></span>
           <span class="menu-line menu-line-bottom"></span>
-        </summary>
+        </label>
 
         <div class="menu-panel">
           <a href="index.html">
@@ -48,7 +49,7 @@
             <img class="button-arrow" src="images/arrow.svg" alt="">
           </a>
         </div>
-      </details>
+      </div>
 
       <a class="button header-button" href="tickets.html">TICKETS</a>
     </nav>
@@ -62,9 +63,59 @@
         BACK
       </a>
 
-      <h1 class="info-title">WEATHER</h1>
+      <h1 class="info-page-title">WEATHER</h1>
 
-      <img class="info-image" src="images/weather.png" alt="Weather at a glance for festival weekend, how to be prepared, and weather tips.">
+      <div class="detail-list-page">
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-sun-cloud" src="images/info-sun-cloud.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">AT A GLANCE</h2>
+            <p class="detail-text">Late summer in Milwaukee is typically warm and comfortable, with a chance of rain. Be prepared for changing conditions throughout the weekend.</p>
+          </div>
+        </section>
+        <section class="detail-card forecast">
+          <div class="forecast-day">
+            <h3 class="forecast-date">THU, AUG 27</h3>
+            <img class="forecast-icon forecast-icon-sun" src="images/info-sun.png" alt="">
+            <p class="forecast-temp">72° / 58°</p>
+          </div>
+          <div class="forecast-day">
+            <h3 class="forecast-date">FRI, AUG 28</h3>
+            <img class="forecast-icon forecast-icon-rain" src="images/info-rain.png" alt="">
+            <p class="forecast-temp">70° / 57°</p>
+          </div>
+          <div class="forecast-day">
+            <h3 class="forecast-date">SAT, AUG 29</h3>
+            <img class="forecast-icon forecast-icon-part-cloud" src="images/info-part-cloud.png" alt="">
+            <p class="forecast-temp">74° / 59°</p>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-umbrella" src="images/info-umbrella.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">BE PREPARED</h2>
+            <p class="detail-text">Weather can be unpredictable. Pack for sun, wind, and possible rain so you can enjoy the festival all day.</p>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-hoodie" src="images/info-hoodie.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">WEATHER TIPS</h2>
+            <ul class="detail-list">
+              <li class="detail-list-item">Dress in layers for cooler evenings</li>
+              <li class="detail-list-item">Bring a rain jacket or poncho</li>
+              <li class="detail-list-item">Wear comfortable, weather-appropriate shoes (the grounds are outdoors)</li>
+              <li class="detail-list-item">Use sunscreen and stay hydrated</li>
+            </ul>
+          </div>
+        </section>
+      </div>
 
     </article>
   </main>

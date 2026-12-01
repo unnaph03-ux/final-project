@@ -13,17 +13,18 @@
       <a href="index.html">
         <img class="header-logo" src="images/logo-header.png" alt="Kaleidoscope">
       </a>
-      <p class="header-date">August 27—29, 2027<br>Milwaukee, WI</p>
+      <p class="header-date">August<br>27–29, 2027<br>Milwaukee, WI</p>
     </div>
 
     <nav class="header-bottom">
 
-      <details class="menu">
-        <summary class="menu-button">
+      <div class="menu">
+        <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
           <span class="menu-line menu-line-top"></span>
           <span class="menu-line menu-line-middle"></span>
           <span class="menu-line menu-line-bottom"></span>
-        </summary>
+        </label>
 
         <div class="menu-panel">
           <a href="index.html">
@@ -48,7 +49,7 @@
             <img class="button-arrow" src="images/arrow.svg" alt="">
           </a>
         </div>
-      </details>
+      </div>
 
       <a class="button header-button" href="tickets.html">TICKETS</a>
     </nav>
@@ -62,9 +63,53 @@
         BACK
       </a>
 
-      <h1 class="info-title">PARKING &amp;<br>SHUTTLES</h1>
+      <h1 class="info-page-title">PARKING &amp;<br>SHUTTLES</h1>
 
-      <img class="info-image" src="images/parking-shuttles.png" alt="Parking information, parking rates, festival shuttles, and shuttle hours.">
+      <div class="detail-list-page">
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-car" src="images/info-car.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">PARKING</h2>
+            <p class="detail-text">On-site parking is available at Henry Maier Festival Park, with additional lots nearby. Follow signs for “Festival Parking” and staff directions.</p>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-parking" src="images/info-parking.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">PARKING RATES</h2>
+            <ul class="detail-rows">
+              <li class="detail-row"><span>On-Site Parking</span><span>$25 / day</span></li>
+              <li class="detail-row"><span>Nearby Lots</span><span>$15 – $20 / day</span></li>
+            </ul>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-shuttle" src="images/info-shuttle.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">FESTIVAL SHUTTLES</h2>
+            <p class="detail-text">Complimentary shuttles will run between select downtown locations, the Milwaukee Intermodal Station, and the festival grounds throughout the day.</p>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-clock" src="images/info-clock.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">SHUTTLE HOURS</h2>
+            <ul class="detail-rows">
+              <li class="detail-row"><span>Thu, Aug 27</span><span>11:00 AM – 12:30 AM</span></li>
+              <li class="detail-row"><span>Fri, Aug 28</span><span>11:00 AM – 12:30 AM</span></li>
+              <li class="detail-row"><span>Sat, Aug 29</span><span>11:00 AM – 12:30 AM</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
 
     </article>
   </main>

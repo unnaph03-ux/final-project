@@ -9,12 +9,13 @@
 <body class="vip-flow">
 
   <header class="flow-header">
-    <details class="menu flow-menu">
-            <summary class="menu-button">
+    <div class="menu flow-menu">
+            <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
               <span class="menu-line menu-line-top"></span>
               <span class="menu-line menu-line-middle"></span>
               <span class="menu-line menu-line-bottom"></span>
-            </summary>
+            </label>
 
             <div class="menu-panel">
               <a href="index.html">
@@ -39,7 +40,7 @@
                 <img class="button-arrow" src="images/arrow.svg" alt="">
               </a>
             </div>
-          </details>
+          </div>
     <a class="flow-logo-link" href="index.html">
       <img class="flow-logo" src="images/logo-header.png" alt="Kaleidoscope">
     </a>
@@ -49,7 +50,7 @@
     <article>
 
       <a class="back-pill" href="vip-1-day-pass.html">
-        <img class="back-pill-arrow" src="images/arrow-dark.svg" alt="">
+        <img class="back-pill-arrow dark-arrow" src="images/arrow-dark.svg" alt="">
         VIP
       </a>
 
@@ -58,15 +59,15 @@
       <section class="date-list">
         <label class="date-option">
           <span class="date-text">FRIDAY, AUG 27</span>
-          <input class="date-radio" type="radio" name="date" value="Friday, Aug 27">
+          <input autocomplete="off" class="date-radio" type="radio" name="date" value="Friday, Aug 27">
         </label>
         <label class="date-option">
           <span class="date-text">SATURDAY, AUG 28</span>
-          <input class="date-radio" type="radio" name="date" value="Saturday, Aug 28">
+          <input autocomplete="off" class="date-radio" type="radio" name="date" value="Saturday, Aug 28">
         </label>
         <label class="date-option">
           <span class="date-text">SUNDAY, AUG 29</span>
-          <input class="date-radio" type="radio" name="date" value="Sunday, Aug 29">
+          <input autocomplete="off" class="date-radio" type="radio" name="date" value="Sunday, Aug 29">
         </label>
       </section>
 
@@ -74,7 +75,7 @@
 
       <a class="flow-button date-continue" href="vip-1-day-checkout.html">
         CONTINUE
-        <img class="flow-button-arrow" src="images/arrow-dark.svg" alt="">
+        <img class="flow-button-arrow dark-arrow" src="images/arrow-dark.svg" alt="">
       </a>
 
     </article>

@@ -8,13 +8,92 @@
 </head>
 <body>
 
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html">
+        <img class="header-logo" src="images/logo-header.png" alt="Kaleidoscope">
+      </a>
+      <p class="header-date">August<br>27–29, 2027<br>Milwaukee, WI</p>
+    </div>
+
+    <nav class="header-bottom">
+
+      <div class="menu">
+        <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
+          <span class="menu-line menu-line-top"></span>
+          <span class="menu-line menu-line-middle"></span>
+          <span class="menu-line menu-line-bottom"></span>
+        </label>
+
+        <div class="menu-panel">
+          <a href="index.html">
+            <img class="menu-logo" src="images/logo-header.png" alt="Kaleidoscope">
+          </a>
+
+          <p class="menu-label">EXPLORE THE FESTIVAL</p>
+
+          <ul class="menu-list">
+            <li class="menu-item"><a class="menu-link" href="index.html">HOME</a></li>
+            <li class="menu-item"><a class="menu-link" href="about.html">ABOUT</a></li>
+            <li class="menu-item"><a class="menu-link" href="lineup.html">LINEUP</a></li>
+            <li class="menu-item"><a class="menu-link" href="schedule.html">SCHEDULE</a></li>
+            <li class="menu-item"><a class="menu-link" href="tickets.html">TICKETS &amp; PASSES</a></li>
+            <li class="menu-item"><a class="menu-link" href="experience.html">FESTIVAL EXPERIENCE</a></li>
+            <li class="menu-item"><a class="menu-link" href="info.html">FESTIVAL INFO</a></li>
+            <li class="menu-item"><a class="menu-link" href="faq.html">FAQ</a></li>
+          </ul>
+
+          <a class="button menu-passes-button" href="tickets.html">
+            GET YOUR PASSES
+            <img class="button-arrow" src="images/arrow.svg" alt="">
+          </a>
+        </div>
+      </div>
+
+      <a class="button header-button" href="tickets.html">TICKETS</a>
+    </nav>
+  </header>
+
   <main>
     <article>
 
-      <!-- This page is one picture. Clicking it goes back to the About page. -->
-      <a href="about.html">
-        <img class="source-page-image" src="images/image-credits.png" alt="Image Credits: credits for the photography, reference images, and mockups used throughout the Kaleidoscope brand.">
+      <section class="source-intro">
+        <h1 class="source-page-title">Image Credits</h1>
+        <p class="source-page-intro">Credits for all photography, mockups, and visual assets used throughout the Kaleidoscope brand.</p>
+        <hr class="source-divider">
+      </section>
+
+      <section class="source-list">
+        <div class="source-box">
+          <img class="source-box-icon source-box-icon-photo" src="images/icon-source-photo.png" alt="">
+          <div class="source-box-words">
+            <h2 class="source-box-title">PHOTOGRAPHY</h2>
+            <p class="source-box-text">Festival, fashion, and lifestyle photography by the Kaleidoscope creative team and contributors.</p>
+          </div>
+        </div>
+        <div class="source-box">
+          <img class="source-box-icon source-box-icon-globe" src="images/icon-source-globe.png" alt="">
+          <div class="source-box-words">
+            <h2 class="source-box-title">REFERENCE IMAGES</h2>
+            <p class="source-box-text">Editorial, environmental, and inspirational images from official festival sites, brand campaigns, and licensed stock photography (e.g., Unsplash, Pexels).</p>
+          </div>
+        </div>
+        <div class="source-box">
+          <img class="source-box-icon source-box-icon-laptop" src="images/icon-source-laptop.png" alt="">
+          <div class="source-box-words">
+            <h2 class="source-box-title">MOCKUPS</h2>
+            <p class="source-box-text">Merchandise, ticket, and environmental mockups from licensed sources (e.g., Envato Elements, Freepik) and custom studio photography.</p>
+          </div>
+        </div>
+      </section>
+
+      <a class="previous-button" href="about.html">
+        <img class="previous-arrow" src="images/arrow.svg" alt="">
+        PREVIOUS
       </a>
+
+      <img class="source-wave" src="images/wave-bottom.png" alt="">
 
     </article>
   </main>

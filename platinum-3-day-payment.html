@@ -9,12 +9,13 @@
 <body class="platinum-flow three-day">
 
   <header class="flow-header">
-    <details class="menu flow-menu">
-            <summary class="menu-button">
+    <div class="menu flow-menu">
+            <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
               <span class="menu-line menu-line-top"></span>
               <span class="menu-line menu-line-middle"></span>
               <span class="menu-line menu-line-bottom"></span>
-            </summary>
+            </label>
 
             <div class="menu-panel">
               <a href="index.html">
@@ -39,7 +40,7 @@
                 <img class="button-arrow" src="images/arrow.svg" alt="">
               </a>
             </div>
-          </details>
+          </div>
     <a class="flow-logo-link" href="index.html">
       <img class="flow-logo" src="images/logo-header.png" alt="Kaleidoscope">
     </a>
@@ -56,26 +57,26 @@
       <h1 class="flow-title">PAYMENT</h1>
       <p class="flow-subtitle">ENTER YOUR PAYMENT DETAILS</p>
 
-      <form class="form-card form-card-payment">
+      <form autocomplete="off" class="form-card form-card-payment">
         <label class="form-field">
           <span class="form-label">Card Number</span>
-          <input class="form-input form-input-tight" type="text" value="1234 5678 9101 1213">
+          <input class="form-input form-input-tight" type="text" placeholder="1234 5678 9101 1213">
         </label>
 
         <div class="payment-row">
           <label class="form-field payment-expiry">
             <span class="form-label">Expiration</span>
-            <input class="form-input" type="text" value="08/31">
+            <input class="form-input" type="text" placeholder="08/31">
           </label>
           <label class="form-field payment-cvv">
             <span class="form-label">CVV</span>
-            <input class="form-input" type="text" value="123">
+            <input class="form-input" type="text" placeholder="123">
           </label>
         </div>
 
         <label class="form-field payment-name">
           <span class="form-label">Name on Card</span>
-          <input class="form-input" type="text" value="Jane Doe">
+          <input class="form-input" type="text" placeholder="Jane Doe">
         </label>
 
         <label class="form-check payment-check">
@@ -85,7 +86,7 @@
       </form>
 
       <a class="flow-button payment-continue" href="platinum-3-day-confirmed.html">
-        <span>PAY <span class="pay-total">$341</span></span>
+        <span>PAY <span class="pay-total">$362.99</span></span>
         <img class="flow-button-arrow" src="images/arrow.svg" alt="">
       </a>
 

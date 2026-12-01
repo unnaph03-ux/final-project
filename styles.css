@@ -24,6 +24,8 @@
   --stepper-sand: #e8d9bb;
   --tan-soft: rgba(203, 161, 94, 0.5);
   --stepper-tan: #d1b371;
+  --cream-line: rgba(245, 236, 217, 0.5);
+  --product-cream: #eee5d4;
 }
 
 /* ---------- FONTS ---------- */
@@ -71,7 +73,7 @@ main,
   justify-content: center;
   align-items: center;
   gap: 12px;
-  background-color: var(--gold);
+  background-color: var(--dark-gold);
   color: var(--off-white);
   font-family: "Fannabella", sans-serif;
   border-radius: 50px;
@@ -87,7 +89,11 @@ main,
 }
 
 /* ---------- HEADER ---------- */
+/* The banner stays fixed at the top of the screen while the page scrolls under it */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   padding-top: 60px;
   padding-bottom: 13px;
   background-color: var(--black);
@@ -101,7 +107,7 @@ main,
 }
 
 .header-logo {
-  width: 253px;
+  width: 235px;
   height: 64px;
   object-fit: contain;
 }
@@ -126,6 +132,7 @@ main,
   width: 135px;
   height: 60px;
   margin-left: auto;
+  background-color: var(--dark-gold);
   font-size: 32px;
 }
 
@@ -140,104 +147,128 @@ main,
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  position: relative;
   width: 43px;
-  height: 22px;
+  height: 24px;
   box-sizing: border-box;
   border: 1px solid transparent;
   border-radius: 50px;
-  list-style: none;
   cursor: pointer;
   transition: border-color 0.3s;
 }
 
-.menu-line {
-  width: 43px;
-  height: 2px;
-  background-color: var(--cream);
-  transition: transform 0.3s, opacity 0.3s, width 0.3s;
-}
-
-/* ---------- MENU OPEN: lines turn into an X ---------- */
-/* When the menu is open, the details tag gets an "open" attribute. */
-/* The menu covers the screen and the button moves to the top right corner. */
-.menu[open] {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  z-index: 10;
-  width: 440px;
-  max-width: 100%;
-  height: 100%;
-  margin-top: 0;
-  transform: translateX(-50%);
-  background-color: var(--black);
-  background-image: url("images/hero.jpg");
-  background-repeat: no-repeat;
-  background-position: bottom;
-  background-size: 100% auto;
-  animation: menu-fade-in 0.3s;
-}
-
-.menu[open] .menu-button {
+/* The checkbox is the on/off switch. Clicking the button ticks it. It stays invisible. */
+.menu-toggle {
   position: absolute;
-  top: 62px;
-  right: 26px;
-  z-index: 11;
-  width: 43px;
-  height: 43px;
-  border-color: var(--cream);
-}
-
-.menu[open] .menu-line {
-  width: 20px;
-}
-
-.menu[open] .menu-line-top {
-  transform: translateY(5px) rotate(45deg);
-}
-
-.menu[open] .menu-line-middle {
+  width: 0;
+  height: 0;
+  margin: 0;
   opacity: 0;
 }
 
-.menu[open] .menu-line-bottom {
-  transform: translateY(-5px) rotate(-45deg);
+.menu-line {
+  width: 43px;
+  height: 4px;
+  background-color: var(--cream);
+  transition: transform 0.3s, opacity 0.3s, width 0.3s, height 0.3s, background-color 0.2s;
 }
 
-@keyframes menu-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* Hovering the button turns the lines gold */
+.menu-button:hover .menu-line {
+  background-color: var(--gold);
+}
+
+/* ---------- MENU OPEN: lines turn into an X ---------- */
+/* When the checkbox is ticked, the button moves to the top right corner. */
+.menu:has(.menu-toggle:checked) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 11;
+  width: 440px;
+  max-width: 100%;
+  height: 0;
+  margin: 0 auto;
+}
+
+.menu:has(.menu-toggle:checked) .menu-button {
+  position: absolute;
+  top: 62px;
+  right: 26px;
+  z-index: 12;
+  width: 44px;
+  height: 44px;
+  border-color: var(--cream);
+}
+
+.menu:has(.menu-toggle:checked) .menu-line {
+  width: 26px;
+  height: 2px;
+}
+
+.menu:has(.menu-toggle:checked) .menu-line-top {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu:has(.menu-toggle:checked) .menu-line-middle {
+  opacity: 0;
+}
+
+.menu:has(.menu-toggle:checked) .menu-line-bottom {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 /* ---------- MENU PAGE ---------- */
+/* Closed: the page waits off the left edge of the screen.
+   Open: it slides in from the left. When it closes, it slides back out and eases to a stop. */
 .menu-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  width: 440px;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-y: auto;
   padding: 60px 26px 0 26px;
+  background-color: var(--black);
+  background-image: url("images/hero.jpg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 416px auto;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.4s ease-out, visibility 0.4s;
+}
+
+.menu:has(.menu-toggle:checked) .menu-panel {
+  transform: translateX(0);
+  visibility: visible;
 }
 
 .menu-logo {
   display: block;
-  width: 253px;
+  width: 235px;
   height: 64px;
   object-fit: contain;
 }
 
 .menu-label {
   margin: 14px 0 0 0;
-  padding: 14px 0 12px 0;
+  padding: 24px 13px 18px 13px;
   border-top: 1px solid var(--cream);
-  border-bottom: 1px solid var(--cream);
   font-size: 13px;
   letter-spacing: 1px;
   color: var(--cream);
 }
 
 .menu-list {
-  margin: 0 0 30px 0;
+  margin: 0 0 27px 0;
   padding: 0;
   list-style: none;
 }
@@ -248,7 +279,7 @@ main,
 
 .menu-link {
   display: block;
-  padding: 16px 0 15px 0;
+  padding: 12px 13px 13px 13px;
   font-size: 20px;
   letter-spacing: 1px;
   color: var(--off-white);
@@ -260,9 +291,12 @@ main,
 }
 
 .menu-passes-button {
-  height: 48px;
-  background-color: var(--tan);
-  font-size: 24px;
+  height: 45px;
+  font-family: "Louis George Cafe", sans-serif;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--cream);
 }
 
 /* ---------- HERO ---------- */
@@ -287,14 +321,20 @@ main,
   text-align: right;
 }
 
-/* The logo sits on top of the photo, so the photo is pulled up behind it. */
-.hero-logo {
+/* The logo is split in two lines: KALEI on top, DOSCOPE below it.
+   DOSCOPE sits on top of the photo, so the photo is pulled up behind it. */
+.hero-logo-top {
+  display: block;
+  width: 234px;
+  margin: 39px 0 0 41px;
+}
+
+.hero-logo-bottom {
   display: block;
   position: relative;
   z-index: 1;
-  width: 388px;
-  max-width: 100%;
-  margin: 36px auto 0 auto;
+  width: 288px;
+  margin: -4px 0 0 120px;
 }
 
 .hero-photo {
@@ -302,7 +342,7 @@ main,
   flex-direction: column;
   align-items: center;
   height: 524px;
-  margin-top: -90px;
+  margin: -81px 12px 0 12px;
   padding-top: 126px;
   box-sizing: border-box;
   background-image: url("images/hero.jpg");
@@ -396,6 +436,7 @@ main,
 
 /* ---------- ABOUT INTRO ---------- */
 .about-title {
+  width: 270px;
   margin: 28px 0 28px 0;
   padding: 0 0 0 28px;
   font-family: "Fannabella", sans-serif;
@@ -457,7 +498,7 @@ main,
   color: var(--off-white);
 }
 
-.designer-name {
+.designer-author {
   margin: 20px 0 0 0;
   padding: 0 28px;
   font-size: 20px;
@@ -469,7 +510,7 @@ main,
 .sources {
   margin: 28px 14px 0 13px;
   padding: 0 13px 59px 13px;
-  border-top: 1px solid var(--gray);
+  border-top: 1px solid var(--sand);
 }
 
 .sources .about-heading {
@@ -482,21 +523,39 @@ main,
 
 .source-card {
   display: flex;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: center;
   height: 90px;
   box-sizing: border-box;
   margin-bottom: 9px;
-  padding: 5px 18px 0 0;
+  padding: 0 16px 0 9px;
+  border: 2px solid transparent;
   border-radius: 20px;
   background-color: var(--cream);
+  transition: border-color 0.2s ease-out;
+}
+
+.source-card:hover {
+  border-color: var(--dark-gold);
 }
 
 .source-icon {
-  width: 70px;
-  height: 68px;
-  margin-top: 6px;
-  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.source-icon-book {
+  width: 49px;
+  margin-right: 14px;
+}
+
+.source-icon-image {
+  width: 48px;
+  margin-right: 15px;
+}
+
+.source-icon-font {
+  width: 42px;
+  margin-right: 21px;
 }
 
 .source-words {
@@ -512,6 +571,7 @@ main,
 }
 
 .source-description {
+  width: 238px;
   margin: 5px 0 0 0;
   font-size: 15px;
   line-height: 20px;
@@ -519,12 +579,10 @@ main,
 }
 
 .source-plus {
-  align-self: center;
-  width: 20px;
-  font-size: 36px;
-  line-height: 20px;
-  text-align: center;
-  color: var(--dark-text);
+  display: block;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
 }
 
 /* ================= LINEUP PAGE ================= */
@@ -651,7 +709,7 @@ main,
   width: 120px;
   height: 43px;
   border-radius: 50px;
-  background-color: var(--gold);
+  background-color: var(--dark-gold);
   font-size: 18px;
   color: var(--off-white);
   transition: background-color 0.2s;
@@ -760,6 +818,10 @@ main,
   font-size: 15px;
   line-height: 15px;
   text-align: center;
+}
+
+.schedule-name-large {
+  font-size: 16px;
 }
 
 .schedule-name-medium {
@@ -978,7 +1040,7 @@ main,
   margin: 0;
   font-size: 24px;
   font-weight: normal;
-  line-height: 29px;
+  line-height: 22px;
 }
 
 /* VIP and Platinum use a bigger name */
@@ -986,6 +1048,7 @@ main,
   width: 192px;
   margin-bottom: 15px;
   font-size: 36px;
+  line-height: 29px;
 }
 
 .ticket-price-block {
@@ -1019,6 +1082,11 @@ main,
   color: var(--ink);
 }
 
+/* The two-line GA name sits tight, with a larger gap before the tagline */
+.ticket-card-ga .ticket-tagline {
+  margin-top: 14px;
+}
+
 .ticket-benefits {
   margin: 11px 0 0 0;
   padding: 0;
@@ -1046,6 +1114,7 @@ main,
   border-radius: 50px;
   font-size: 12px;
   color: var(--cream);
+  transition: background-color 0.2s ease-out;
 }
 
 .ticket-button-text {
@@ -1068,6 +1137,19 @@ main,
 .ticket-card-platinum .ticket-button {
   background-color: var(--sand);
   color: var(--dark-text);
+}
+
+/* Hover: each button swaps to the opposite color */
+.ticket-card-ga .ticket-button:hover {
+  background-color: var(--dark-gold);
+}
+
+.ticket-card-vip .ticket-button:hover {
+  background-color: var(--card-teal);
+}
+
+.ticket-card-platinum .ticket-button:hover {
+  background-color: var(--dark-gold);
 }
 
 /* The Platinum card on the 1 day and 2 days pages is a darker teal */
@@ -1249,11 +1331,26 @@ main,
   background-color: var(--cream);
 }
 
-/* The logo is centered in a 148px wide space on the left */
+/* Each logo has its own size and spot inside the card, like the design */
 .designer-logo {
-  width: 148px;
-  height: 129px;
-  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  height: auto;
+}
+
+.designer-logo-maison {
+  width: 105px;
+  margin: 12px 18px 0 25px;
+}
+
+.designer-logo-sora {
+  width: 97px;
+  margin: 27px 29px 0 20px;
+}
+
+.designer-logo-lumi {
+  width: 112px;
+  margin: 21px 16px 0 18px;
 }
 
 .designer-words {
@@ -1368,30 +1465,50 @@ main,
 
 .activity-photo {
   height: 111px;
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
 .activity-workshops {
   height: 111px;
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
 .activity-lounge {
   height: 106px;
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
 .activity-icon-box {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   width: 110px;
 }
 
+/* Each icon has its own size and distance from the left edge, like the design */
 .activity-icon {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
+  display: block;
+  height: auto;
+}
+
+.activity-icon-art {
+  width: 59px;
+  margin-left: 25px;
+}
+
+.activity-icon-photo {
+  width: 65px;
+  margin-left: 19px;
+}
+
+.activity-icon-workshops {
+  width: 62px;
+  margin-left: 22px;
+}
+
+.activity-icon-lounge {
+  width: 81px;
+  margin-left: 13px;
 }
 
 /* The teal line to the left of the words */
@@ -1399,8 +1516,8 @@ main,
   flex: 1;
   height: 89px;
   box-sizing: border-box;
-  padding-left: 30px;
-  border-left: 1px solid var(--light-teal);
+  padding-left: 29px;
+  border-left: 2px solid var(--light-teal);
 }
 
 .activity-name {
@@ -1477,36 +1594,58 @@ main,
 
 .vendor-noodles {
   height: 71px;
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
 .vendor-burger {
   height: 71px;
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
 .vendor-coffee {
   height: 71px;
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
 .vendor-cocktail {
   height: 76px;
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
-/* The icon is centered in the space on the left */
+/* The icon space on the left is 92px wide. Each icon has its own size and spot, like the design. */
 .vendor-icon-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 85px;
+  width: 92px;
   height: 100%;
-  margin-right: 7px;
 }
 
 .vendor-icon {
-  height: 100px;
+  display: block;
+  height: auto;
+}
+
+.vendor-icon-tacos {
+  width: 54px;
+  margin: 10px 0 0 17px;
+}
+
+.vendor-icon-noodles {
+  width: 45px;
+  margin: 10px 0 0 19px;
+}
+
+.vendor-icon-burger {
+  width: 43px;
+  margin: 20px 0 0 21px;
+}
+
+.vendor-icon-coffee {
+  width: 43px;
+  margin: 8px 0 0 22px;
+}
+
+.vendor-icon-cocktail {
+  width: 42px;
+  margin: 8px 0 0 22px;
 }
 
 .vendor-words {
@@ -1578,24 +1717,37 @@ main,
 
 /* A teal line above the second and third rows */
 .community-second {
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
 .community-third {
-  border-top: 1px solid var(--light-teal);
+  border-top: 2px solid var(--light-teal);
 }
 
+/* Each icon has its own size and spot in the 116px space on the left, like the design */
 .community-icon-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  align-self: flex-start;
   width: 116px;
 }
 
 .community-icon {
-  width: 110px;
-  height: 100px;
-  object-fit: contain;
+  display: block;
+  height: auto;
+}
+
+.community-icon-people {
+  width: 79px;
+  margin: 25px 0 0 21px;
+}
+
+.community-icon-milwaukee {
+  width: 85px;
+  margin: 24px 0 0 14px;
+}
+
+.community-icon-talent {
+  width: 73px;
+  margin: 13px 0 0 24px;
 }
 
 /* The teal line to the left of the words */
@@ -1603,8 +1755,8 @@ main,
   flex: 1;
   height: 82px;
   box-sizing: border-box;
-  padding-left: 19px;
-  border-left: 1px solid var(--light-teal);
+  padding-left: 18px;
+  border-left: 2px solid var(--light-teal);
 }
 
 .community-name {
@@ -1663,6 +1815,15 @@ main,
   border-radius: 20px;
   background-color: var(--info-teal);
   color: var(--cream);
+}
+
+.info-card {
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.info-card:hover {
+  border-color: var(--dark-gold);
+  background-color: var(--dark-gold);
 }
 
 .info-name {
@@ -1736,6 +1897,7 @@ main,
   border-radius: 20px;
   background-color: var(--info-teal);
   color: var(--cream);
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
 }
 
 .faq-question {
@@ -1769,7 +1931,7 @@ main,
 }
 
 .faq-contact-label {
-  margin: 0;
+  margin: 0 0 5px 0;
   font-size: 12px;
   line-height: 11px;
 }
@@ -1783,7 +1945,7 @@ main,
 
 .faq-contact-text {
   width: 213px;
-  margin: 9px 0 0 0;
+  margin: 2px 0 0 0;
   font-size: 12px;
   line-height: 14px;
 }
@@ -1973,6 +2135,9 @@ main,
 
 /* ---------- SMALL HEADER (no TICKETS button) ---------- */
 .flow-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: flex-start;
   width: 440px;
@@ -2235,7 +2400,7 @@ main,
 
 /* ---------- 3. CHECKOUT PAGE ---------- */
 .order-card {
-  height: 417px;
+  height: 442px;
   box-sizing: border-box;
   margin: 33px 23px 0 26px;
   padding: 40px 26px 0 22px;
@@ -2646,10 +2811,25 @@ main,
   color: var(--ink);
 }
 
+.wallet-popup-icon {
+  position: relative;
+  width: 140px;
+  margin: 0 auto;
+}
+
 .wallet-popup-image {
   display: block;
   height: 136px;
   margin: 0 auto;
+}
+
+/* The check badge sits on the bottom right corner of the Wallet icon */
+.wallet-popup-check {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 50px;
+  height: 50px;
 }
 
 .wallet-popup-title {
@@ -2689,8 +2869,14 @@ main,
 
 /* On the 2 day pages, the third date fades out once two dates are picked */
 .date-option-off {
-  opacity: 0.4;
+  opacity: 0.5;
   pointer-events: none;
+}
+
+/* On the 1 day pages, the dates that are not picked fade to 50% */
+.date-option-dim,
+.date-option-dim:hover {
+  opacity: 0.5;
 }
 
 /* Hidden until someone presses CONTINUE without picking a date */
@@ -2977,8 +3163,178 @@ main,
 }
 
 /* ================= SOURCES PAGES (works cited, image credits, fonts & plugins) ================= */
-/* Each of these pages is one picture exported from Figma, so it only needs to fit the screen. */
-.source-page-image {
+/* Each page is the site header, a title, a short intro, a line, and cream-outlined boxes. */
+
+.source-intro {
+  padding: 0 24px;
+}
+
+.source-page-title {
+  margin: 28px 0 14px 0;
+  font-family: "Fannabella", sans-serif;
+  font-size: 64px;
+  font-weight: normal;
+  line-height: 56px;
+  color: var(--cream);
+}
+
+.source-page-intro {
+  margin: 0;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--off-white);
+}
+
+.source-divider {
+  margin: 24px 0 0 0;
+  border: 0;
+  border-top: 1px solid var(--cream);
+}
+
+.source-list {
+  padding: 28px 14px 0 14px;
+}
+
+.source-box {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+  padding: 18px 20px 18px 0;
+  border: 2px solid var(--cream);
+  border-radius: 40px;
+}
+
+.source-box-icon {
+  display: block;
+  flex-shrink: 0;
+  height: auto;
+  margin: 0 18px 0 24px;
+}
+
+.source-box-icon-book {
+  width: 82px;
+}
+
+.source-box-icon-photo,
+.source-box-icon-globe,
+.source-box-icon-laptop {
+  width: 100px;
+}
+
+.source-box-words,
+.source-box-text {
+  flex: 1;
+  margin: 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--cream);
+}
+
+.source-box-title {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--off-white);
+}
+
+.source-box-text {
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--off-white);
+}
+
+.source-box-words .source-box-text {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.source-box-text-citation {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+/* Fonts & Plugins boxes */
+.source-box-tall {
+  display: block;
+  padding: 18px 20px 18px 24px;
+}
+
+.source-box-heading {
+  margin: 0 0 14px 0;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  color: var(--off-white);
+}
+
+.font-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.font-sample {
+  width: 190px;
+  margin: 0;
+  text-align: center;
+  color: var(--off-white);
+}
+
+.font-sample-script {
+  font-family: "Fannabella", sans-serif;
+  font-size: 30px;
+}
+
+.font-sample-serif {
+  font-family: "Narnia", Georgia, serif;
+  font-size: 36px;
+}
+
+.font-note {
+  flex: 1;
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--cream);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--off-white);
+}
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.tool-badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 20px 0 6px;
+  border-radius: 12px;
+  background-color: var(--cream);
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 56px;
+  text-align: center;
+  color: var(--black);
+}
+
+.tool-words {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--off-white);
+}
+
+.tool-name {
+  font-size: 18px;
+}
+
+.source-wave {
   display: block;
   width: 100%;
   height: auto;
@@ -3004,6 +3360,11 @@ main,
   font-size: 20px;
   font-weight: bold;
   color: var(--cream);
+  transition: background-color 0.2s ease-out;
+}
+
+.info-back:hover {
+  background-color: var(--dark-teal);
 }
 
 /* The arrow image points right, so it is turned around to point left */
@@ -3012,7 +3373,7 @@ main,
   transform: rotate(180deg);
 }
 
-.info-title {
+.info-page-title {
   margin: 24px 26px 0 26px;
   font-family: "Fannabella", sans-serif;
   font-size: 80px;
@@ -3031,4 +3392,809 @@ main,
 /* The Still Have Questions picture sits lower than the others */
 .info-image-low {
   margin-top: 27px;
+}
+
+/* ================= FESTIVAL INFO SUB PAGES: LIVE CARDS ================= */
+/* Every info card is a dark teal box with an icon, a thin line, and words. */
+
+.detail-list-page {
+  padding: 14px 23px 0 23px;
+}
+
+.detail-card {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin-bottom: 13px;
+  border: 1px solid var(--cream);
+  border-radius: 24px;
+  background-color: var(--info-teal);
+  color: var(--cream);
+}
+
+.detail-icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 112px;
+}
+
+.detail-icon {
+  display: block;
+  height: auto;
+}
+
+/* The words sit to the right of a thin cream line */
+.detail-words {
+  flex: 1;
+  margin: 12px 0;
+  padding: 2px 14px 2px 24px;
+  border-left: 2px solid var(--cream);
+}
+
+.detail-title {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  line-height: 24px;
+  color: var(--cream);
+}
+
+.detail-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--cream);
+}
+
+.detail-title-large {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.detail-title-wide {
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.detail-text-large {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.detail-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--cream);
+}
+
+.detail-list-item {
+  margin-bottom: 4px;
+}
+
+.detail-side-title {
+  flex-shrink: 0;
+  width: 112px;
+  margin: 0;
+  padding: 0 0 0 8px;
+  box-sizing: border-box;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 22px;
+  color: var(--cream);
+}
+
+/* Two-column tables such as parking rates and daily hours */
+.detail-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-top: 1px solid var(--cream-line);
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.detail-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Cards that are links */
+.detail-link {
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.detail-link:hover {
+  border-color: var(--dark-gold);
+  background-color: var(--dark-gold);
+}
+
+.detail-link-arrow {
+  display: block;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin: 18px 16px 0 0;
+}
+
+.detail-link .detail-words,
+.detail-link-plain .detail-words {
+  padding-right: 8px;
+}
+
+/* ---------- Location map ---------- */
+.detail-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  margin-bottom: 13px;
+  border: 1px solid var(--cream);
+  border-radius: 24px;
+}
+
+.key-areas {
+  padding: 14px 0 14px 0;
+}
+
+.key-areas-title {
+  flex-shrink: 0;
+  width: 112px;
+  margin: 0;
+  padding-left: 22px;
+  box-sizing: border-box;
+  font-size: 26px;
+  font-weight: bold;
+  line-height: 31px;
+  color: var(--cream);
+}
+
+.key-areas-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  margin: 0;
+  padding: 4px 0 4px 16px;
+  list-style: none;
+  border-left: 2px solid var(--cream);
+}
+
+.key-area {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 50%;
+  height: 36px;
+  margin: 3px 0;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  color: var(--cream);
+}
+
+.key-area-icon {
+  display: block;
+  margin-right: 8px;
+}
+
+.key-area-icon-stages,
+.key-area-icon-vendors,
+.key-area-icon-food-drink {
+  margin-left: 0;
+}
+
+/* ---------- Weather forecast ---------- */
+.forecast {
+  justify-content: space-around;
+  padding: 16px 0 14px 0;
+}
+
+.forecast-day {
+  flex: 1;
+  padding: 0 4px;
+  text-align: center;
+  border-left: 2px solid var(--cream);
+}
+
+.forecast-day:first-child {
+  border-left: 0;
+}
+
+.forecast-date {
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: var(--cream);
+}
+
+.forecast-icon {
+  display: block;
+  height: auto;
+  margin: 0 auto 14px auto;
+}
+
+.forecast-temp {
+  margin: 0;
+  font-size: 22px;
+  line-height: 24px;
+  color: var(--cream);
+}
+
+/* ---------- What to bring: leave at home ---------- */
+.leave-home {
+  padding: 18px 0;
+}
+
+.leave-home-title {
+  flex-shrink: 0;
+  width: 150px;
+  margin: 0;
+  padding-left: 20px;
+  box-sizing: border-box;
+  font-family: "Fannabella", sans-serif;
+  font-size: 40px;
+  font-weight: normal;
+  line-height: 36px;
+  color: var(--cream);
+}
+
+.leave-home-list {
+  flex: 1;
+  margin: 0;
+  padding: 0 12px 0 14px;
+  list-style: none;
+  border-left: 2px solid var(--cream);
+}
+
+.leave-home-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--cream);
+}
+
+.leave-home-x {
+  display: block;
+  flex-shrink: 0;
+  height: auto;
+}
+
+/* ---------- Merchandise ---------- */
+.featured {
+  display: block;
+  padding: 14px 14px 14px 14px;
+}
+
+.featured-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.featured-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--cream);
+}
+
+.featured-all {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--cream);
+}
+
+.featured-arrow {
+  width: 14px;
+}
+
+.product-list {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product {
+  box-sizing: border-box;
+  width: 116px;
+  padding-bottom: 10px;
+  border-radius: 20px;
+  background-color: var(--product-cream);
+  text-align: center;
+  overflow: hidden;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-name {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  color: var(--dark-text);
+}
+
+.product-price {
+  margin: 2px 0 0 0;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--dark-text);
+}
+
+.categories {
+  display: block;
+  padding: 14px 8px 14px 8px;
+}
+
+.categories-title {
+  margin: 0 0 8px 8px;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--cream);
+}
+
+.category-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category {
+  flex: 1;
+  text-align: center;
+  border-left: 2px solid var(--cream);
+}
+
+.category:first-child {
+  border-left: 0;
+}
+
+.category-icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+}
+
+.category-icon {
+  display: block;
+  height: auto;
+}
+
+.category-name {
+  margin: 8px 0 0 0;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  color: var(--cream);
+}
+
+/* ---------- Still have questions: social ---------- */
+.social {
+  display: block;
+  padding: 16px 0 14px 0;
+  text-align: center;
+}
+
+.social-list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-item {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  height: 52px;
+  border-left: 2px solid var(--cream);
+}
+
+.social-item:first-child {
+  border-left: 0;
+}
+
+.social-icon {
+  display: block;
+  height: auto;
+}
+
+.social-handle {
+  margin: 12px 0 0 0;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--cream);
+}
+
+/* Icon sizes: one line for each icon, measured from the Figma design. */
+.detail-icon-car { width: 57px; }
+.detail-icon-bus { width: 57px; }
+.detail-icon-rideshare { width: 57px; }
+.detail-icon-wheelchair { width: 50px; }
+.detail-icon-parking { width: 59px; }
+.detail-icon-shuttle { width: 64px; }
+.detail-icon-clock { width: 59px; }
+.detail-icon-restrooms { width: 59px; }
+.detail-icon-asl { width: 71px; }
+.detail-icon-medical { width: 58px; }
+.detail-icon-headset { width: 70px; }
+.detail-icon-ticket { width: 70px; }
+.detail-icon-id { width: 65px; }
+.detail-icon-bottle { width: 32px; }
+.detail-icon-shirt { width: 66px; }
+.detail-icon-camera { width: 60px; }
+.detail-icon-shield { width: 51px; }
+.detail-icon-bag { width: 60px; }
+.detail-icon-no-smoking { width: 67px; }
+.detail-icon-people { width: 63px; }
+.detail-icon-sun-cloud { width: 85px; }
+.detail-icon-umbrella { width: 74px; }
+.detail-icon-hoodie { width: 81px; }
+.detail-icon-calendar { width: 63px; }
+.detail-icon-doors { width: 59px; }
+.detail-icon-info { width: 64px; }
+.detail-icon-no-weapons { width: 74px; }
+.detail-icon-no-food { width: 76px; }
+.detail-icon-no-glass { width: 74px; }
+.detail-icon-no-drones { width: 73px; }
+.detail-icon-no-bags { width: 74px; }
+.detail-icon-merch-bag { width: 60px; }
+.detail-icon-chat { width: 60px; }
+.detail-icon-envelope { width: 59px; }
+.detail-icon-bell { width: 54px; }
+.detail-icon-pin { width: 41px; }
+
+.key-area-icon-stages { width: 30px; }
+.key-area-icon-first-aid { width: 21px; }
+.key-area-icon-vendors { width: 30px; }
+.key-area-icon-restrooms-small { width: 24px; }
+.key-area-icon-food-drink { width: 23px; }
+.key-area-icon-info-small { width: 24px; }
+.forecast-icon-sun { width: 48px; }
+.forecast-icon-rain { width: 51px; }
+.forecast-icon-part-cloud { width: 51px; }
+.category-icon-apparel { width: 47px; }
+.category-icon-hats { width: 47px; }
+.category-icon-posters { width: 40px; }
+.category-icon-accessories { width: 31px; }
+.category-icon-souvenirs { width: 33px; }
+.social-icon-instagram { width: 35px; }
+.social-icon-tiktok { width: 30px; }
+.social-icon-youtube { width: 35px; }
+.social-icon-spotify { width: 34px; }
+.leave-home-x { width: 16px; }
+.detail-link-arrow { width: 21px; }
+
+/* ================= CONTACT US PAGE ================= */
+.contact-email {
+  display: block;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--gold);
+  transition: color 0.2s ease-out;
+}
+
+.contact-email:hover {
+  text-decoration: underline;
+}
+
+.contact-form-card {
+  display: block;
+  padding: 20px 20px 22px 20px;
+}
+
+.contact-form-title {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: var(--cream);
+}
+
+.contact-form {
+  margin-top: 16px;
+}
+
+.contact-label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--cream);
+}
+
+.contact-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 2px solid var(--cream);
+  border-radius: 14px;
+  background-color: var(--black);
+  font-family: "Louis George Cafe", sans-serif;
+  font-size: 16px;
+  color: var(--cream);
+}
+
+.contact-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+/* The browser's own arrow is replaced so it can sit further in from the edge */
+.contact-select {
+  padding-right: 44px;
+  background-image: url("images/dropdown-arrow.svg");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.contact-message {
+  height: 110px;
+  resize: none;
+}
+
+.contact-button {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 50px;
+  background-color: var(--dark-gold);
+  font-family: "Louis George Cafe", sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--cream);
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
+}
+
+.contact-button:hover {
+  background-color: var(--dark-teal);
+}
+
+/* ---------- "MESSAGE SENT" POP UP ---------- */
+/* Hidden until the form is sent. The page behind it is dimmed. */
+.message-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+}
+
+.message-popup-open {
+  display: flex;
+}
+
+.message-popup-card {
+  box-sizing: border-box;
+  width: 340px;
+  max-width: 90%;
+  padding: 36px 28px 30px 28px;
+  border-radius: 30px;
+  background-color: var(--cream);
+  text-align: center;
+  color: var(--ink);
+}
+
+.message-popup-check {
+  display: block;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+}
+
+.message-popup-title {
+  margin: 18px 0 0 0;
+  font-family: "Fannabella", sans-serif;
+  font-size: 48px;
+  font-weight: normal;
+  line-height: 44px;
+}
+
+.message-popup-text {
+  margin: 14px 0 0 0;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 22px;
+}
+
+.message-popup-button {
+  width: 140px;
+  height: 44px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 50px;
+  background-color: var(--dark-gold);
+  font-family: "Louis George Cafe", sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--cream);
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
+}
+
+.message-popup-button:hover {
+  background-color: var(--dark-teal);
+}
+
+/* ================= HOVER: "WHAT'S INCLUDED" PASS PAGES ================= */
+/* Each button turns into the opposite color when you hover over it. */
+
+.other-pass,
+.pass-select {
+  transition: background-color 0.2s ease-out;
+}
+
+/* Platinum pages (teal buttons turn gold) */
+.other-pass:hover,
+.pass-select:hover {
+  background-color: var(--dark-gold);
+}
+
+/* GA and VIP pages (cream, sand, and gold buttons turn teal) */
+.ga-flow .other-pass:hover,
+.vip-flow .other-pass:hover {
+  background-color: var(--dark-teal);
+  color: var(--cream);
+}
+
+.ga-flow .pass-select:hover,
+.vip-flow .pass-select:hover {
+  background-color: var(--dark-teal);
+}
+
+/* ================= HOVER: EVERY OTHER BUTTON ================= */
+/* Gold buttons turn teal, and teal, cream, or sand buttons turn gold. */
+
+.experience-button,
+.previous-button,
+.faq-pill,
+.faq-contact-button,
+.back-pill,
+.flow-button,
+.wallet-button,
+.stepper-button {
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.experience-button-gold:hover {
+  background-color: var(--teal);
+}
+
+.experience-button-teal:hover {
+  background-color: var(--dark-gold);
+}
+
+.previous-button:hover {
+  background-color: var(--dark-teal);
+  color: var(--cream);
+}
+
+.faq-pill:hover,
+.faq-contact-button:hover {
+  background-color: var(--dark-gold);
+}
+
+.faq-pill:hover {
+  border-color: var(--dark-gold);
+}
+
+/* Teal buttons on the Platinum pages turn gold */
+.back-pill:hover,
+.flow-button:hover {
+  background-color: var(--dark-gold);
+  color: var(--cream);
+}
+
+/* Cream and sand buttons on the GA and VIP pages turn teal */
+.ga-flow .back-pill:hover,
+.vip-flow .back-pill:hover,
+.ga-flow .flow-button:hover,
+.vip-flow .flow-button:hover {
+  background-color: var(--dark-teal);
+  color: var(--cream);
+}
+
+/* Add to Wallet button has a cream outline, so it fills in */
+.wallet-button:hover {
+  background-color: var(--cream);
+  color: var(--dark-text);
+}
+
+/* On the VIP pages the ticket is sand, so the button fills with sand to match */
+.vip-flow .wallet-button:hover {
+  background-color: var(--sand);
+}
+
+.stepper-button:hover {
+  background-color: var(--sand-soft);
+}
+
+.flow-link:hover {
+  text-decoration: underline;
+}
+
+/* ================= PAGE ANIMATIONS ================= */
+
+/* Order Confirmed: the page bounces in from the left. 800ms. */
+@keyframes bounce-from-left {
+  from {
+    transform: translateX(-440px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.bounce-from-left {
+  animation: bounce-from-left 800ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Your Ticket: the ticket smoothly rises into place. 600ms, quick ease out. */
+@keyframes quick-rise {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quick-rise {
+  animation: quick-rise 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Keeps the bounce from making the page scroll sideways */
+html:has(.bounce-from-left) {
+  overflow-x: hidden;
+}
+
+/* Dark arrows turn light when their button turns teal on hover, to match the text */
+.back-pill:hover .dark-arrow,
+.flow-button:hover .dark-arrow {
+  filter: invert(1);
 }

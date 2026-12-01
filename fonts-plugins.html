@@ -8,13 +8,96 @@
 </head>
 <body>
 
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html">
+        <img class="header-logo" src="images/logo-header.png" alt="Kaleidoscope">
+      </a>
+      <p class="header-date">August<br>27–29, 2027<br>Milwaukee, WI</p>
+    </div>
+
+    <nav class="header-bottom">
+
+      <div class="menu">
+        <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
+          <span class="menu-line menu-line-top"></span>
+          <span class="menu-line menu-line-middle"></span>
+          <span class="menu-line menu-line-bottom"></span>
+        </label>
+
+        <div class="menu-panel">
+          <a href="index.html">
+            <img class="menu-logo" src="images/logo-header.png" alt="Kaleidoscope">
+          </a>
+
+          <p class="menu-label">EXPLORE THE FESTIVAL</p>
+
+          <ul class="menu-list">
+            <li class="menu-item"><a class="menu-link" href="index.html">HOME</a></li>
+            <li class="menu-item"><a class="menu-link" href="about.html">ABOUT</a></li>
+            <li class="menu-item"><a class="menu-link" href="lineup.html">LINEUP</a></li>
+            <li class="menu-item"><a class="menu-link" href="schedule.html">SCHEDULE</a></li>
+            <li class="menu-item"><a class="menu-link" href="tickets.html">TICKETS &amp; PASSES</a></li>
+            <li class="menu-item"><a class="menu-link" href="experience.html">FESTIVAL EXPERIENCE</a></li>
+            <li class="menu-item"><a class="menu-link" href="info.html">FESTIVAL INFO</a></li>
+            <li class="menu-item"><a class="menu-link" href="faq.html">FAQ</a></li>
+          </ul>
+
+          <a class="button menu-passes-button" href="tickets.html">
+            GET YOUR PASSES
+            <img class="button-arrow" src="images/arrow.svg" alt="">
+          </a>
+        </div>
+      </div>
+
+      <a class="button header-button" href="tickets.html">TICKETS</a>
+    </nav>
+  </header>
+
   <main>
     <article>
 
-      <!-- This page is one picture. Clicking it goes back to the About page. -->
-      <a href="about.html">
-        <img class="source-page-image" src="images/fonts-plugins.png" alt="Fonts and Plugins: the typefaces Luminos Brush and Narnia, and the Adobe InDesign and Photoshop tools used for the Kaleidoscope brand.">
+      <section class="source-intro">
+        <h1 class="source-page-title">Fonts &amp; Plugins</h1>
+        <p class="source-page-intro">The typefaces and creative tools used in the development of the Kaleidoscope brand.</p>
+        <hr class="source-divider">
+      </section>
+
+      <section class="source-list">
+
+        <div class="source-box source-box-tall">
+          <h2 class="source-box-heading">FONTS</h2>
+          <div class="font-row">
+            <p class="font-sample font-sample-script">Luminos Brush</p>
+            <p class="font-note">Luminos Brush<br>(Regular)<br>Primary Typeface</p>
+          </div>
+          <div class="font-row">
+            <p class="font-sample font-sample-serif">Narnia</p>
+            <p class="font-note">Narnia<br>(Regular)<br>Secondary Typeface</p>
+          </div>
+        </div>
+
+        <div class="source-box source-box-tall">
+          <h2 class="source-box-heading">PLUGINS &amp; TOOLS</h2>
+          <div class="tool-row">
+            <p class="tool-badge">Id</p>
+            <p class="tool-words"><strong class="tool-name">Adobe InDesign</strong><br>Layout and publication design</p>
+          </div>
+          <div class="tool-row">
+            <p class="tool-badge">Ps</p>
+            <p class="tool-words"><strong class="tool-name">Adobe Photoshop</strong><br>Image editing and retouching</p>
+          </div>
+        </div>
+
+      </section>
+
+      <a class="previous-button" href="about.html">
+        <img class="previous-arrow" src="images/arrow.svg" alt="">
+        PREVIOUS
       </a>
+
+      <img class="source-wave" src="images/wave-bottom.png" alt="">
 
     </article>
   </main>

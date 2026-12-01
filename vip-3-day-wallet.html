@@ -9,12 +9,13 @@
 <body class="vip-flow three-day">
 
   <header class="flow-header">
-    <details class="menu flow-menu">
-            <summary class="menu-button">
+    <div class="menu flow-menu">
+            <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
               <span class="menu-line menu-line-top"></span>
               <span class="menu-line menu-line-middle"></span>
               <span class="menu-line menu-line-bottom"></span>
-            </summary>
+            </label>
 
             <div class="menu-panel">
               <a href="index.html">
@@ -39,7 +40,7 @@
                 <img class="button-arrow" src="images/arrow.svg" alt="">
               </a>
             </div>
-          </details>
+          </div>
     <a class="flow-logo-link" href="index.html">
       <img class="flow-logo" src="images/logo-header.png" alt="Kaleidoscope">
     </a>
@@ -49,7 +50,10 @@
     <article>
 
       <section class="wallet-popup">
-        <img class="wallet-popup-image" src="images/wallet-added.png" alt="">
+        <div class="wallet-popup-icon">
+          <img class="wallet-popup-image" src="images/wallet-added.png" alt="">
+          <img class="wallet-popup-check" src="images/wallet-check.svg" alt="">
+        </div>
         <h1 class="wallet-popup-title">TICKET ADDED TO APPLE WALLET!</h1>
         <p class="wallet-popup-text">Your Kaleidoscope ticket has been successfully added to Apple Wallet.</p>
         <a class="flow-button wallet-view-button" href="vip-3-day-ticket.html">

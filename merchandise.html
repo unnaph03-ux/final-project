@@ -13,17 +13,18 @@
       <a href="index.html">
         <img class="header-logo" src="images/logo-header.png" alt="Kaleidoscope">
       </a>
-      <p class="header-date">August 27—29, 2027<br>Milwaukee, WI</p>
+      <p class="header-date">August<br>27–29, 2027<br>Milwaukee, WI</p>
     </div>
 
     <nav class="header-bottom">
 
-      <details class="menu">
-        <summary class="menu-button">
+      <div class="menu">
+        <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
           <span class="menu-line menu-line-top"></span>
           <span class="menu-line menu-line-middle"></span>
           <span class="menu-line menu-line-bottom"></span>
-        </summary>
+        </label>
 
         <div class="menu-panel">
           <a href="index.html">
@@ -48,7 +49,7 @@
             <img class="button-arrow" src="images/arrow.svg" alt="">
           </a>
         </div>
-      </details>
+      </div>
 
       <a class="button header-button" href="tickets.html">TICKETS</a>
     </nav>
@@ -57,14 +58,70 @@
   <main>
     <article>
 
-      <a class="info-back" href="faq.html">
+      <a class="info-back" href="info.html">
         <img class="info-back-arrow" src="images/arrow.svg" alt="">
         BACK
       </a>
 
-      <h1 class="info-title">MERCHANDISE</h1>
+      <h1 class="info-page-title">MERCHANDISE</h1>
 
-      <img class="info-image" src="images/merchandise.png" alt="Official festival merchandise, featured items, shop by category, and shop info.">
+      <div class="detail-list-page">
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-merch-bag" src="images/info-merch-bag.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title detail-title-wide">OFFICIAL FESTIVAL MERCH</h2>
+            <p class="detail-text">Limited-edition items designed for Kaleidoscope 2027. Available on-site and online (while supplies last).</p>
+          </div>
+        </section>
+        <section class="detail-card featured">
+          <div class="featured-top">
+            <h2 class="featured-title">FEATURED ITEMS</h2>
+            <p class="featured-all">VIEW ALL <img class="featured-arrow" src="images/arrow.svg" alt=""></p>
+          </div>
+          <ul class="product-list">
+            <li class="product">
+              <img class="product-image" src="images/product-hoodie.jpg" alt="">
+              <h3 class="product-name">FESTIVAL HOODIE</h3>
+              <p class="product-price">$75</p>
+            </li>
+            <li class="product">
+              <img class="product-image" src="images/product-cap.jpg" alt="">
+              <h3 class="product-name">LOGO CAP</h3>
+              <p class="product-price">$35</p>
+            </li>
+            <li class="product">
+              <img class="product-image" src="images/product-tote.jpg" alt="">
+              <h3 class="product-name">TOTE BAG</h3>
+              <p class="product-price">$25</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="detail-card categories">
+          <h2 class="categories-title">SHOP BY CATEGORY</h2>
+          <ul class="category-list">
+            <li class="category"><div class="category-icon-box"><img class="category-icon category-icon-apparel" src="images/info-apparel.png" alt=""></div><p class="category-name">APPAREL</p></li>
+            <li class="category"><div class="category-icon-box"><img class="category-icon category-icon-hats" src="images/info-hats.png" alt=""></div><p class="category-name">HATS</p></li>
+            <li class="category"><div class="category-icon-box"><img class="category-icon category-icon-posters" src="images/info-posters.png" alt=""></div><p class="category-name">POSTERS</p></li>
+            <li class="category"><div class="category-icon-box"><img class="category-icon category-icon-accessories" src="images/info-accessories.png" alt=""></div><p class="category-name">ACCESSORIES</p></li>
+            <li class="category"><div class="category-icon-box"><img class="category-icon category-icon-souvenirs" src="images/info-souvenirs.png" alt=""></div><p class="category-name">SOUVENIRS</p></li>
+          </ul>
+        </section>
+
+        <section class="detail-card">
+          <h2 class="detail-side-title">SHOP<br>INFO</h2>
+          <div class="detail-words">
+            <ul class="detail-list">
+              <li class="detail-list-item">Available at the Merchandise Tent near the main entrance.</li>
+              <li class="detail-list-item">Open daily: 11:00 AM – 11:00 PM.</li>
+              <li class="detail-list-item">Limited quantities — shop early!</li>
+              <li class="detail-list-item">Select items also available online after the festival.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
 
     </article>
   </main>

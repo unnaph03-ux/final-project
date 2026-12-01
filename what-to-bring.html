@@ -13,17 +13,18 @@
       <a href="index.html">
         <img class="header-logo" src="images/logo-header.png" alt="Kaleidoscope">
       </a>
-      <p class="header-date">August 27—29, 2027<br>Milwaukee, WI</p>
+      <p class="header-date">August<br>27–29, 2027<br>Milwaukee, WI</p>
     </div>
 
     <nav class="header-bottom">
 
-      <details class="menu">
-        <summary class="menu-button">
+      <div class="menu">
+        <label class="menu-button">
+          <input class="menu-toggle" type="checkbox">
           <span class="menu-line menu-line-top"></span>
           <span class="menu-line menu-line-middle"></span>
           <span class="menu-line menu-line-bottom"></span>
-        </summary>
+        </label>
 
         <div class="menu-panel">
           <a href="index.html">
@@ -48,7 +49,7 @@
             <img class="button-arrow" src="images/arrow.svg" alt="">
           </a>
         </div>
-      </details>
+      </div>
 
       <a class="button header-button" href="tickets.html">TICKETS</a>
     </nav>
@@ -62,9 +63,65 @@
         BACK
       </a>
 
-      <h1 class="info-title">WHAT TO BRING</h1>
+      <h1 class="info-page-title">WHAT TO BRING</h1>
 
-      <img class="info-image" src="images/what-to-bring.png" alt="What to bring to the festival, including your ticket, valid ID, essentials, festival gear, and a way to capture the moment.">
+      <div class="detail-list-page">
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-ticket" src="images/info-ticket.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">YOUR TICKET</h2>
+            <p class="detail-text">Have your digital or printed ticket ready at the entrance.</p>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-id" src="images/info-id.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">VALID ID</h2>
+            <p class="detail-text">Required for entry (18+) and for purchasing alcohol.</p>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-bottle" src="images/info-bottle.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">ESSENTIALS</h2>
+            <p class="detail-text">Bring a reusable water bottle, sunscreen, chapstick, and any personal necessities.</p>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-shirt" src="images/info-shirt.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">FESTIVAL GEAR</h2>
+            <p class="detail-text">Wear comfortable clothing and shoes, and dress for the weather.</p>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div class="detail-icon-box">
+            <img class="detail-icon detail-icon-camera" src="images/info-camera.png" alt="">
+          </div>
+          <div class="detail-words">
+            <h2 class="detail-title">CAPTURE THE MOMENT</h2>
+            <p class="detail-text">Bring a camera or phone to capture your Kaleidoscope memories.</p>
+          </div>
+        </section>
+
+        <section class="detail-card leave-home">
+          <h2 class="leave-home-title">LEAVE<br>AT HOME</h2>
+          <ul class="leave-home-list">
+            <li class="leave-home-item"><img class="leave-home-x" src="images/info-x.png" alt="">Outside food or drinks</li>
+            <li class="leave-home-item"><img class="leave-home-x" src="images/info-x.png" alt="">Weapons or dangerous items</li>
+            <li class="leave-home-item"><img class="leave-home-x" src="images/info-x.png" alt="">Professional recording equipment (without approval)</li>
+            <li class="leave-home-item"><img class="leave-home-x" src="images/info-x.png" alt="">Large bags or coolers</li>
+          </ul>
+        </section>
+      </div>
 
     </article>
   </main>
