@@ -47,6 +47,12 @@
 }
 
 /* ---------- PAGE ---------- */
+/* iPhones make small text bigger on their own. This keeps every size exactly as designed. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background-color: var(--black);
@@ -94,7 +100,7 @@ main,
   position: sticky;
   top: 0;
   z-index: 20;
-  padding-top: 60px;
+  padding-top: 24px;
   padding-bottom: 13px;
   background-color: var(--black);
 }
@@ -235,7 +241,7 @@ main,
   margin: 0 auto;
   box-sizing: border-box;
   overflow-y: auto;
-  padding: 60px 26px 0 26px;
+  padding: 24px 26px 0 26px;
   background-color: var(--black);
   background-image: url("images/hero.jpg");
   background-repeat: no-repeat;
@@ -2142,10 +2148,10 @@ main,
   align-items: flex-start;
   width: 440px;
   max-width: 100%;
-  height: 161px;
+  height: 125px;
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 61px 36px 0 26px;
+  padding: 25px 36px 0 26px;
   background-color: var(--black);
 }
 
@@ -3716,7 +3722,7 @@ main,
 
 .product {
   box-sizing: border-box;
-  width: 116px;
+  width: 108px;
   padding-bottom: 10px;
   border-radius: 20px;
   background-color: var(--product-cream);
@@ -3789,8 +3795,8 @@ main,
 
 .category-name {
   margin: 8px 0 0 0;
-  font-size: 11px;
-  letter-spacing: 0.3px;
+  font-size: 10px;
+  letter-spacing: 0;
   color: var(--cream);
 }
 
@@ -3894,7 +3900,7 @@ main,
 .detail-link-arrow { width: 21px; }
 
 /* ================= CONTACT US PAGE ================= */
-.contact-email {
+.contact-mail-link {
   display: block;
   margin-top: 8px;
   font-size: 16px;
@@ -3903,7 +3909,7 @@ main,
   transition: color 0.2s ease-out;
 }
 
-.contact-email:hover {
+.contact-mail-link:hover {
   text-decoration: underline;
 }
 
