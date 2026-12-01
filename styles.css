@@ -201,7 +201,7 @@ main,
 
 .menu:has(.menu-toggle:checked) .menu-button {
   position: absolute;
-  top: 62px;
+  top: 34px;
   right: 26px;
   z-index: 12;
   width: 44px;
@@ -1276,7 +1276,7 @@ main,
 }
 
 .experience-button-teal {
-  background-color: var(--teal);
+  background-color: var(--card-teal);
 }
 
 .experience-button-small {
@@ -1346,7 +1346,7 @@ main,
 
 .designer-logo-maison {
   width: 105px;
-  margin: 12px 18px 0 25px;
+  margin: 12px 16px 0 25px;
 }
 
 .designer-logo-sora {
@@ -1359,13 +1359,17 @@ main,
   margin: 21px 16px 0 18px;
 }
 
+/* The teal line to the left of the words, like the Activities cards */
 .designer-words {
-  margin-left: 9px;
-  padding-top: 5px;
+  height: 117px;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding-left: 7px;
+  border-left: 2px solid var(--light-teal);
 }
 
 .designer-name {
-  margin: 0;
+  margin: -1px 0 0 0;
   font-size: 24px;
   font-weight: normal;
   line-height: 29px;
@@ -3902,15 +3906,11 @@ main,
 /* ================= CONTACT US PAGE ================= */
 .contact-mail-link {
   display: block;
-  margin-top: 8px;
+  margin: 8px 0 0 0;
   font-size: 16px;
   font-weight: bold;
   color: var(--gold);
   transition: color 0.2s ease-out;
-}
-
-.contact-mail-link:hover {
-  text-decoration: underline;
 }
 
 .contact-form-card {

@@ -276,7 +276,9 @@ var contactForm = document.querySelector(".contact-form");
 var messagePopup = document.querySelector(".message-popup");
 
 if (contactForm && messagePopup) {
-  contactForm.addEventListener("submit", function () {
+  contactForm.addEventListener("submit", function (event) {
+    // Stop the browser from sending the form anywhere. The email is not real.
+    event.preventDefault();
     messagePopup.classList.add("message-popup-open");
   });
 
